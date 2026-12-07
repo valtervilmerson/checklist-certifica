@@ -1,0 +1,6 @@
+.env
+node_modules
+.local
+.codex
+.git
+tests

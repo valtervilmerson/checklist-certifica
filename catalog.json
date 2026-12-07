@@ -1,0 +1,961 @@
+[
+  {
+    "id": "ECF.01.01",
+    "title": "Identificação do estabelecimento de saúde",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) O S-RES deve identificar univocamente e registrar o estabelecimento onde está sendo realizada a\natenção à saúde específica.\nb) O cadastro do estabelecimento deve permitir o registro de minimamente os seguintes dados:\n• Cadastro Nacional de Estabelecimentos de Saúde (CNES);\n• Cadastro Nacional de Pessoa Jurídica (CNPJ);\n• Tipo de estabelecimento de saúde (por exemplo, consultório médico, Unidade Básica de Saúde,\nUnidade de Pronto Atendimento);\n• Endereço completo do estabelecimento;\n• Telefone;\n• e-mail;\n• Identificação do responsável técnico pelo estabelecimento (vinculado com seu cadastro de\nprofissional).",
+    "group": "ECF.01 - Identificação de Estabelecimentos de Saúde",
+    "page": 7
+  },
+  {
+    "id": "ECF.01.02",
+    "title": "Duplicidade de cadastros de estabelecimentos de saúde",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES deve possuir um mecanismo de validação que emita uma mensagem ao usuário e impeça a\ncontinuidade do registro em casos de duplicação de cadastro de estabelecimento de saúde. A validação\ndeve ser realizada pelo menos para o número do CNES e número do CNPJ.",
+    "group": "ECF.01 - Identificação de Estabelecimentos de Saúde",
+    "page": 7
+  },
+  {
+    "id": "ECF.02.01",
+    "title": "Identificação dos profissionais da organização",
+    "description": "a) O S-RES deve permitir o cadastro de profissionais da organização permitindo registrar minimamente\nos seguintes campos:\n• nome;\n• nome social/apelido;\n• nome da mãe, permitindo indicação de mãe desconhecida de forma estruturada;\n• sexo;\n• gênero;\n• data de nascimento;\n• raça/cor (branca, preta, parda, amarela, indígena e \"sem informação\");\n• nacionalidade;\n• município de nascimento e UF;\n• data de naturalização (para estrangeiros);\n• país de nascimento (para estrangeiros);\n• número do passaporte, país emissor, data de emissão e data de validade (para estrangeiros);\n• e-mail principal;\n• tipo de telefone, DDD e número de telefone;\n• endereço completo: tipo de logradouro, nome do logradouro, número, complemento, bairro/distrito,\nmunicípio, Unidade Federativa, país e CEP;\n• número do CPF;\n• número de identidade – complemento, UF, órgão e data de emissão;\n• número do Cartão Nacional de Saúde (CNS);\n• conselho profissional e respectivo número de registro e Unidade Federativa;\n• código e descrição CBO.\nNota: Os campos apresentados acima devem estar presentes no formulário, mas não necessariamente\nde preenchimento obrigatório.",
+    "group": "ECF.02 - Identificação de Profissionais da Organização",
+    "page": 9
+  },
+  {
+    "id": "ECF.02.02",
+    "title": "Duplicidade de cadastros de profissionais",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES deve possuir um mecanismo de validação que emita uma mensagem de aviso ao usuário e\nimpeça a continuidade do registro em caso de duplicidade de cadastro de profissional. A validação deve\nser realizada pelo menos para o número do CPF e conselho profissional.",
+    "group": "ECF.02 - Identificação de Profissionais da Organização",
+    "page": 9
+  },
+  {
+    "id": "ECF.03.01",
+    "title": "Dados demográficos do paciente",
+    "description": "a) O S-RES deve identificar o sujeito da atenção de forma unívoca e estar aderente à plenitude das\nregras vigentes estabelecidas pelo Ministério da Saúde para o Cartão Nacional de Saúde (CNS). O\ncadastro do sujeito deve conter minimamente os seguintes campos:\n• nome;\n• nome social/apelido;\n• nome da mãe, permitindo indicação de mãe desconhecida de forma estruturada;\n• sexo;\n• gênero;\n• data de nascimento;\n• raça/cor (branca, preta, parda, amarela, indígena e \"sem informação\");\n• nacionalidade;\n• município de nascimento e UF;\n• data de naturalização (para estrangeiros);\n• país de nascimento (para estrangeiros);\n• número do passaporte, país emissor, data de emissão e data de validade (para estrangeiros);\n• e-mail principal;\n• tipo de telefone, DDD e número de telefone;\n• endereço completo: tipo de logradouro, nome do logradouro, número, complemento, bairro/distrito,\nmunicípio, Unidade Federativa, país e CEP;\n• número do CPF;\n• número de identidade – complemento, UF, órgão e data de emissão;\n• número do Cartão Nacional de Saúde (CNS);\n• guardião ou representante legal (nome, grau de relacionamento ou parentesco com o paciente e\nCPF).\nNota: Os campos apresentados acima devem estar presentes no formulário, mas não necessariamente\nde preenchimento obrigatório.",
+    "group": "ECF.03 - Identificação de Pacientes",
+    "page": 10
+  },
+  {
+    "id": "ECF.03.02",
+    "title": "Número de identificação do paciente no sistema",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nPara todo paciente cadastrado, O S-RES deve gerar automaticamente um número de identificação no\nsistema (número de prontuário).",
+    "group": "ECF.03 - Identificação de Pacientes",
+    "page": 11
+  },
+  {
+    "id": "ECF.03.03",
+    "title": "Fotografia do paciente",
+    "description": "a) O S-RES deve permitir o vínculo de uma fotografia ao cadastro do paciente.\nb) Tal fotografia deve ser passível de visualização no cadastro do paciente e no cabeçalho do\nprontuário.\nc) A fotografia deve ser passível de ser substituída, sendo necessário o registro de histórico de\nalterações com usuário responsável e registro de tempo do momento de cada alteração.",
+    "group": "ECF.03 - Identificação de Pacientes",
+    "page": 11
+  },
+  {
+    "id": "ECF.03.05",
+    "title": "Histórico de alterações de dados demográficos",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) O S-RES deve permitir a atualização de dados demográficos do paciente.\nb) Toda alteração deve ser registrada e apresentada em um histórico de alterações, com a indicação\ndos campos alterados, dados anteriores e posteriores à alteração, usuário responsável e registro de\ntempo do momento da alteração.\nNota: Caso o S-RES receba dados de identificação de pacientes a partir de sistemas externos, o\nmesmo deverá manter um histórico em caso de atualização desses dados.",
+    "group": "ECF.03 - Identificação de Pacientes",
+    "page": 11
+  },
+  {
+    "id": "ECF.03.07",
+    "title": "Verificação de duplicidade de cadastros de pacientes",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES deve possuir um mecanismo de validação que emita uma mensagem de aviso ao usuário e\nimpeça a continuidade do registro em casos de duplicação de cadastro de paciente. A validação deve\nser realizada pelo menos para o número do CPF.",
+    "group": "ECF.03 - Identificação de Pacientes",
+    "page": 12
+  },
+  {
+    "id": "ECF.03.11",
+    "title": "Busca simples de pacientes",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES deve permitir a busca de pacientes utilizando minimamente as seguintes informações:\n• Nome;\n• Número de identificação no sistema (número de prontuário);\n• CPF;\n• Nome da mãe.",
+    "group": "ECF.03 - Identificação de Pacientes",
+    "page": 13
+  },
+  {
+    "id": "ECF.03.14",
+    "title": "Dados da lista de pacientes para seleção de prontuários",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nA lista retornada em uma busca de pacientes deve conter minimamente os seguintes dados para cada\npaciente:\n• Nome completo;\n• Número de identificação do paciente no sistema (número do prontuário);\n• Sexo;\n• Data de nascimento;\n• Nome da mãe;\n• CPF.",
+    "group": "ECF.03 - Identificação de Pacientes",
+    "page": 14
+  },
+  {
+    "id": "ECF.03.17",
+    "title": "Cabeçalho de identificação do paciente",
+    "description": "Após a seleção de um paciente para visualização e/ou realização de registros em seu prontuário, todas\nas telas do S-RES relacionadas ao prontuário do paciente deverão conter um cabeçalho fixo com\nminimamente as seguintes informações de identificação do paciente:\n• Nome completo;\n• Número de identificação do paciente no sistema;\n• Sexo;\n• Data de nascimento;\n• Idade (anos, meses e dias);\n• CPF;\n• Alergias e intolerâncias ativas;\n• Diagnósticos ativos;\n• Fotografia do paciente, quando houver.\nNota: Para alergias e intolerâncias e diagnósticos, pode-se utilizar mecanismos que permitam a\nvisualização dos itens a partir de um link, como um tooltip ou pop up.",
+    "group": "ECF.03 - Identificação de Pacientes",
+    "page": 15
+  },
+  {
+    "id": "ECF.03.18",
+    "title": "Abertura de mais de um prontuário na mesma sessão de usuário",
+    "description": "Condição: S-RES permite abrir mais de um prontuário simultaneamente.\na) O S-RES deve manter apenas o primeiro prontuário aberto com permissão de edição pelo usuário,\nsendo que os demais deverão ser abertos exclusivamente em modo somente leitura.\nb) O S-RES deverá ainda exibir de forma clara e explícita que o status desses prontuários adicionais é\nde somente leitura.",
+    "group": "ECF.03 - Identificação de Pacientes",
+    "page": 16
+  },
+  {
+    "id": "ECF.05.03",
+    "title": "Agendamento de consultas por profissionais",
+    "description": "O sistema deve oferecer uma funcionalidade para agendamento de consultas por profissionais de\nsaúde e administrativos, permitindo indicar minimamente data/hora, especialidade, profissional, duração\nestimada e paciente.",
+    "group": "ECF.05 - Agendamento",
+    "page": 18
+  },
+  {
+    "id": "ECF.06.01",
+    "title": "Registro de atendimento ao paciente",
+    "description": "a) O S-RES deve permitir a geração de um atendimento para um paciente de forma a indicar um\ncontato assistencial.\nb) O S-RES deve permitir indicar o tipo de atendimento sendo registrado (consulta, teleconsulta, pronto\natendimento e internação, por exemplo).\nc) O S-RES deve permitir que vários registros clínicos possam ser efetuados como parte de um\natendimento.\nd) O S-RES deve permitir que um atendimento possa ser fechado de forma a indicar o encerramento do\ncontato assistencial.\ne) O S-RES deve registrar a data/hora e usuário responsável pela abertura e fechamento de um\natendimento.",
+    "group": "ECF.06 - Gestão de Atendimentos",
+    "page": 18
+  },
+  {
+    "id": "ECF.06.02",
+    "title": "Histórico de atendimentos",
+    "description": "a) O S-RES deve permitir a visualização de um histórico de atendimentos (contatos assistenciais) do\npaciente.\nb) A apresentação da lista de atendimentos deve respeitar a ordem cronológica (linha do tempo) e exibir\na data/hora de abertura e fechamento do atendimento, quando aplicável.",
+    "group": "ECF.06 - Gestão de Atendimentos",
+    "page": 18
+  },
+  {
+    "id": "ECF.07.02",
+    "title": "Registro do contexto socioeconômico do paciente",
+    "description": "a) O S-RES deve permitir o registro do contexto socioeconômico do paciente.\nb) O S-RES deve permitir registrar minimamente os seguintes dados:\n• Raça/cor (branca, preta, parda, amarela, indígena e \"sem informação\");\n• Etnia indígena, se aplicável;\n• Religião;\n• Escolaridade (Não sabe ler/escrever, Alfabetizado, 1 grau incompleto, 1 grau completo, 2 grau\nincompleto, 2 grau completo, Superior incompleto, Superior completo, Especialização/residência,\nMestrado, Doutorado);\n• Indicação se a moradia do paciente encontra-se em área urbana ou rural;\n• Indicação se o paciente encontra-se em situação de rua;\n• Indicação se o paciente encontra-se em vulnerabilidade social (por exemplo, mora em local sem\nsaneamento básico);\n• Ocupação de acordo com a Classificação Brasileira de Ocupações (CBO) e local de trabalho;\n• Observações em texto livre.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 20
+  },
+  {
+    "id": "ECF.07.03",
+    "title": "Registro de imunização",
+    "description": "a) O S-RES deve permitir o registro de imunizações do paciente.\nb) O S-RES deve permitir o registro de minimamente os seguintes dados:\n• Nome do imunobiológico;\n• Data da administração;\n• Indicação se esse registro é referente à uma administração de imunobiológico anterior ao presente\natendimento (situação vacinal anterior que ainda não estava registrada no sistema);\n• Dose (dose única, primeira dose, segunda dose, terceira dose, quarta dose, primeiro reforço ou\nsegundo reforço);\n• Informações adicionais (texto livre).",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 20
+  },
+  {
+    "id": "ECF.07.04",
+    "title": "Registro de alergias e intolerâncias",
+    "description": "a) O S-RES deve permitir o registro de alergias e intolerâncias para pacientes em campo específico.\nb) O S-RES deve permitir a visualização da lista de alergias e intolerâncias registradas para um\npaciente.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 20
+  },
+  {
+    "id": "ECF.07.07",
+    "title": "Registro de sinais vitais",
+    "description": "a) O S-RES deve permitir o registro minimamente dos seguintes sinais vitais:\n• Pressão Arterial Sistólica (PAS);\n• Pressão Arterial Diastólica (PAD);\n• Temperatura corporal;\n• Frequência cardíaca;\n• Frequência respiratória;\n• Saturação de oxigênio;\n• Glicemia capilar;\n• Dor;\n• Observação em texto livre.\nb) Todos os dados de sinais vitais devem estar associados à uma unidade de medida (por exemplo,\nmmHg para PAS e PAD).",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 22
+  },
+  {
+    "id": "ECF.07.08",
+    "title": "Registro de medidas antropométricas",
+    "description": "a) O S-RES deve permitir o registro minimamente das seguintes medidas antropométricas:\n• Peso;\n• Altura;\n• Índice de Massa Corporal (IMC), calculado de forma automática pelo sistema;\n• Superfície corpórea, calculada de forma automática pelo sistema;\n• Circunferência abdominal;\n• Circunferência cefálica;\n• Observação em texto livre.\nb) Todas as medidas antropométricas devem estar associados à uma unidade de medida (por exemplo,\nkg para peso).",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 22
+  },
+  {
+    "id": "ECF.07.12",
+    "title": "Dados da anamnese",
+    "description": "O S-RES deve permitir o registro de anamnese do paciente atendendo à plenitude dos dados clínicos,\npermitindo o registro de minimamente os seguintes dados:\n• Queixa do paciente/motivo da consulta;\n• História da doença atual;\n• Histórico familiar e pessoal;\n• Exame físico;\n• Hipótese diagnóstica;\n• Plano terapêutico.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 23
+  },
+  {
+    "id": "ECF.07.13",
+    "title": "Dados da anamnese conforme SOAP",
+    "description": "O S-RES deve permitir que os dados de anamnese sejam estruturados de acordo com a metodologia\nSOAP (Subjetivo, Objetivo, Avaliação e Plano).",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 23
+  },
+  {
+    "id": "ECF.07.14",
+    "title": "Registro de queixas utilizando CIAP2",
+    "description": "a) O S-RES deve permitir o registro de queixas do paciente/motivos de consulta de forma estruturada a\npartir de uma lista baseada em uma ou mais classificações ou terminologias padrão.\nb) O S-RES deve permitir minimamente o uso da Classificação Internacional de Assistência Primária\n(CIAP) em sua versão mais recente.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 23
+  },
+  {
+    "id": "ECF.07.15",
+    "title": "Registro estruturado de diagnósticos",
+    "description": "a) O S-RES deve permitir o registro de um ou mais diagnósticos e hipóteses diagnósticas de forma\nestruturada a partir de uma lista previamente cadastrada ou importada (CID10, por exemplo).\nb) O sistema deve permitir a indicação se o diagnóstico é suspeito ou confirmado. O S-RES deve ainda\npermitir atualizar o estado do diagnóstico (de suspeito para confirmado, por exemplo).\nc) O sistema deve permitir indicar se o diagnóstico é principal ou secundário.\nd) O sistema deve permitir indicar o estado atual do diagnóstico (ativo ou inativo). O S-RES deve ainda\npermitir atualizar o estado do diagnóstico (de ativo para inativo, por exemplo).",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 24
+  },
+  {
+    "id": "ECF.07.17",
+    "title": "Registro de diagnósticos com base em mais de uma terminologia",
+    "description": "a) O S-RES deve permitir o registro de diagnósticos e hipóteses diagnósticas de forma estruturada a\npartir de uma lista baseada em uma ou mais classificações ou terminologias padrão.\nb) O S-RES deve permitir minimamente o uso da Classificação Internacional de Doenças (CID) em sua\nversão mais recente exigida pela legislação e Classificação Internacional de Assistência Primária\n(CIAP) em sua versão mais recente.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 24
+  },
+  {
+    "id": "ECF.07.22",
+    "title": "Evolução médica",
+    "description": "O S-RES deve permitir o registro de evolução médica.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 26
+  },
+  {
+    "id": "ECF.07.24",
+    "title": "Registro de órteses e próteses",
+    "description": "O S-RES deve permitir o registro de órteses e próteses para o paciente.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 26
+  },
+  {
+    "id": "ECF.07.25",
+    "title": "Registro de atestado",
+    "description": "O S-RES deve permitir a emissão de atestados para pacientes.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 26
+  },
+  {
+    "id": "ECF.07.27",
+    "title": "Solicitação de encaminhamentos",
+    "description": "a) O S-RES deve permitir a solicitação de encaminhamentos para pacientes.\nb) O S-RES deve oferecer minimamente os seguintes campos no formulário de encaminhamento.\n• Nome completo do paciente;\n• Especialidade médica ou categoria profissional;\n• Campo texto livre para descrição e motivo do encaminhamento;\n• Nome completo do profissional responsável;\n• Conselho profissional e respectivo número de registro e Unidade Federativa do solicitante;\n• Endereço da instituição;\n• Espaço para assinatura do profissional responsável.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 27
+  },
+  {
+    "id": "ECF.07.32",
+    "title": "Registro de óbito",
+    "description": "O S-RES deve permitir o registro do óbito do paciente com campos para indicação de data e causa de\nóbito, permitindo o registro do CID associado e número da declaração de óbito.",
+    "group": "ECF.07 - Documentação Clínica",
+    "page": 27
+  },
+  {
+    "id": "ECF.10.01",
+    "title": "Emissão de receita não estruturada",
+    "description": "O S-RES deve possuir uma funcionalidade para elaboração de receita de forma não estruturada (texto\nlivre), de forma a permitir a prescrição de princípios ativos e medicamentos que não serão dispensados\ne/ou administrados na instituição.",
+    "group": "ECF.10 - Prescrição Eletrônica",
+    "page": 30
+  },
+  {
+    "id": "ECF.10.02",
+    "title": "Texto padrão para receita",
+    "description": "a) O S-RES deve permitir a criação de um ou mais textos padrões para receitas, permitindo indicar\nainda um título para cada texto padrão.\nb) O S-RES deve permitir que o profissional selecione um texto padrão específico como base para uma\nreceita, permitindo ainda a edição do texto.",
+    "group": "ECF.10 - Prescrição Eletrônica",
+    "page": 30
+  },
+  {
+    "id": "ECF.10.04",
+    "title": "Impressão de receita",
+    "description": "a) A impressão de receitas deve incluir automaticamente as seguintes informações:\n• Nome completo do paciente;\n• Nome completo do profissional responsável;\n• Conselho profissional e respectivo número de registro e Unidade Federativa do prescritor;\n• Local de atendimento e respectivo CNES;\n• Endereço completo da instituição;\n• Número de telefone para contato com a instituição;\n• Data/hora da emissão prescrição;\n• Espaço para assinatura e carimbo do profissional responsável.\nb) Para impressão de receitas de controle especial, o S-RES deve ainda incluir as seguintes\ninformações:\n• Endereço completo do paciente.\nb) Para impressão de receitas de antimicrobianos, o S-RES deve ainda incluir as seguintes\ninformações:\n• Idade do paciente;\n• Sexo do paciente.",
+    "group": "ECF.10 - Prescrição Eletrônica",
+    "page": 32
+  },
+  {
+    "id": "ECF.10.19",
+    "title": "Solicitação de exames e procedimentos",
+    "description": "a) O S-RES deve possuir uma funcionalidade para elaboração de pedidos de exames e procedimento\npara o paciente.\nb) O S-RES deve oferecer minimamente um campo de texto livre.",
+    "group": "ECF.10 - Prescrição Eletrônica",
+    "page": 33
+  },
+  {
+    "id": "ECF.13.02",
+    "title": "Entrada de resultados de exames não vinculados à uma solicitação no sistema",
+    "description": "a) O S-RES deve permitir o registro de resultados de exames não solicitados previamente no S-RES,\nde forma que não seja necessário haver uma solicitação registrada previamente no sistema para que o\nresultado do exame possa ser documentado.\nb) O S-RES deve permitir indicar minimamente os seguintes dados:\n• Nome do exame realizado (não necessário quando o resultado estiver vinculado à uma solicitação\npreviamente registrada no S-RES);\n• Data da realização do exame;\n• Campo para indicação do resultado, conclusão ou parecer diagnóstico.\n• Anexo de um ou mais arquivos (por exemplo, laudo em PDF).",
+    "group": "ECF.13 - Gerenciamento de Solicitações e Resultados de Exames e Procedimentos",
+    "page": 34
+  },
+  {
+    "id": "ECF.16.01",
+    "title": "Controle do status de registros em aberto",
+    "description": "Condição: S-RES permite a existência de registros de dados clínicos ou atendimentos não\nfinalizados/definitivos (registros em aberto).\na) Todo registro clínico em aberto deve permitir que o profissional o retome e continue com a entrada\nde dados, permitindo a finalização/liberação do documento.\nb) O S-RES deve exibir claramente (por exemplo, utilizando texto, cores e símbolos) o status de um\ndeterminado registro, indicando se o mesmo encontra-se em aberto (não finalizado) ou completado (já\nfinalizado e liberado).\nc) O S-RES não deve permitir que outros profissionais que não o próprio autor possam visualizar um\nregistro em aberto.\nd) Caso um determinado profissional deixe um registro em aberto, o S-RES deve notificá-lo no\nmomento em que o mesmo sair da tela em que o registro está sendo apresentado, mesmo em caso de\nlogoff ou fechamento da aplicação.\ne) Após o login por um profissional de saúde, o S-RES deve apresentar uma lista com todos os\nregistros em aberto existentes no sistema e que são de responsabilidade desse profissional,\npossibilitando a abertura do documento a partir da lista apresentada. O sistema deve ainda permitir o\nacesso à essa lista por vontade do profissional a qualquer momento.\nf) O S-RES deve registrar e exibir tanto a data/hora de abertura do registro quanto a data/hora de\nfinalização/liberação do mesmo.\nNota: Consideram-se como não finalizados ou em aberto os registros que foram salvos pelo profissional\nem um prontuário mas ainda não foram concluídos ou liberados pelo mesmo, permitindo a continuidade\nda entrada de dados no registro em outro momento.",
+    "group": "ECF.16 - Ciclo de Vida de Registros Clínicos",
+    "page": 50
+  },
+  {
+    "id": "ECF.17.01",
+    "title": "Identificação do profissional responsável pelo episódio/evento",
+    "description": "Todo registro realizado no S-RES deve identificar univocamente:\n• O paciente ao qual o episódio/evento se refere.\n• O profissional de saúde responsável pelo registro, quando aplicável.\n• Identificação da instituição de saúde, quando aplicável.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 51
+  },
+  {
+    "id": "ECF.17.02",
+    "title": "Registro de tempo do armazenamento do evento no S-RES",
+    "description": "O S-RES deve registrar automaticamente a data/hora da entrada de qualquer registro no sistema.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 51
+  },
+  {
+    "id": "ECF.17.03",
+    "title": "Registro de tempo da ocorrência do evento",
+    "description": "a) O S-RES deve permitir o registro de eventos de forma retroativa de forma que o profissional possa\nindicar a data/hora em que o evento de fato ocorreu (por exemplo, registro de uma consulta ocorrida em\nmomento de falha no fornecimento de energia elétrica à unidade prestadora de serviços).\nb) Todo registro de dados clínicos no prontuário do paciente deve oferecer uma opção para registro\nretroativo. Ao acionar tal opção, um campo editável para entrada de data/hora do evento deve ser\noferecido.\nc) Para todo registro retroativo, o S-RES deve exigir a entrada de uma justificativa pelo usuário.\nd) O registro de tempo do evento deve ser validado para impedir que seja registrada uma data/hora\nsuperior à atual.\ne) Caso o evento não seja registrado de forma retroativa, o S-RES deverá considerar que a data/hora\nde ocorrência do evento é a mesma do registro do evento no sistema.\nf) Para eventos registrados retroativamente, o S-RES deve sinalizar de forma destacada que o mesmo\nfoi registrado a posteriori (com o texto 'registro retroativo\", por exemplo), indicando a data/hora de\nocorrência do evento e data/hora de seu registro no S-RES, tanto na exibição em tela quanto na\nimpressão do prontuário.\nNota: Opcionalmente, o S-RES pode oferecer uma funcionalidade que permita habilitar e desabilitar a\npermissão e realizar registros retroativos.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 52
+  },
+  {
+    "id": "ECF.17.04",
+    "title": "Cronologia de eventos",
+    "description": "O S-RES deve assegurar a cronologia dos eventos e informações, de forma que os registros sejam\napresentados, tanto em tela quanto em impressão, ordenados cronologicamente de acordo com a data\nde ocorrência evento.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 52
+  },
+  {
+    "id": "ECF.17.05",
+    "title": "Validação de consistência cronológica",
+    "description": "a) O S-RES deve realizar a validação de cronologia de dados ou informações que possuam registro de\ntempo dependentes entre si. Devem ser validados minimamente os seguintes cenários, quando\naplicável:\n• A data/hora de lançamento de um resultado de exame não deve ser anterior à data/hora de solicitação\ndo mesmo;\n• A data/hora de administração de um medicamento não deve ser anterior à data/hora da prescrição;\n• A data/hora de óbito de um paciente não deve ser anterior à data/hora de seu nascimento;\n• A data/hora de um evento clínico não deve ser anterior à data/hora da abertura do atendimento.\nb) Quando aplicável, essa validação deve ser realizada com base na data de ocorrência do evento e\nnão na data do registro da informação no sistema, de forma a considerar a possibilidade de registro de\neventos retroativos.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 53
+  },
+  {
+    "id": "ECF.17.06",
+    "title": "Padronização de unidades de medida",
+    "description": "O S-RES deve adotar unidades de medida padrão para registro e exibição de dados numéricos e\nquantificáveis. Por exemplo, mmHg para pressão sanguínea e quilogramas para peso corporal.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 53
+  },
+  {
+    "id": "ECF.17.07",
+    "title": "Regras para unidades de medida",
+    "description": "a) Todo dado numérico ou quantificável associado à uma unidade de medida deve ser apresentado,\ntanto em tela quanto impressão, juntamente à sua respectiva unidade.\nb) A unidade de medida associada a um dado numérico ou quantificável registrado no S-RES deve ser\ngravada no banco de dados e vinculada a este dado.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 53
+  },
+  {
+    "id": "ECF.17.10",
+    "title": "Captura de códigos padronizados",
+    "description": "Para todo código padronizado registrado no S-RES a partir de classificações e terminologias (CID, por\nexemplo), o S-RES deve registrar em banco de dados de forma estruturada em atributos específicos\nminimamente os seguintes dados: o nome (ou sigla), versão/edição e idioma do sistema de\nclassificação/codificação utilizado, seguidos do código e termo por extenso originais. Exemplo: CID\n(nome) Edição 10 (versão) Português (idioma) A95.0 (código) Febre Amarela Silvestre (termo).",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 53
+  },
+  {
+    "id": "ECF.17.11",
+    "title": "Resolução de imagens para interpretação clínica",
+    "description": "Ao ser solicitada a exibição de uma imagem médica ou odontológica registrada no RES, o S-RES deve\nter a opção de informar o usuário sobre a resolução da imagem, ou seja, a matriz de pixels/voxeis, o\nnúmero de bits de cores e número de quadros (no caso de modo cine).",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 53
+  },
+  {
+    "id": "ECF.17.12",
+    "title": "Independência dos dados e do código do S- RES",
+    "description": "O S-RES deve armazenar parâmetros, configurações, classificações, codificações ou terminologias em\nbanco de dados e não internamente às linhas de código da aplicação (hardcode). Por exemplo, período\nmáximo de validade de senha; período máximo de inatividade para bloqueio de sessão; tabelas de\ndomínio de campos demográficos (sexo, religião, naturalidade); codificações de terminologias externas;\nvalores limites de variáveis quantitativas para validação ou ainda regras de apoio à decisão clínica.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 54
+  },
+  {
+    "id": "ECF.17.15",
+    "title": "Corretude funcional",
+    "description": "Durante a auditoria do S-RES, deve ser possível executar todos os testes referentes às funcionalidades\ndelimitadas pelo escopo da certificação sem a ocorrência de defeitos, erros ou falhas.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 54
+  },
+  {
+    "id": "ECF.17.16",
+    "title": "Validação de dados estruturados",
+    "description": "a) O S-RES deve implementar regras de validação de formato e conteúdo de dados estruturados.\nDeverão ser realizadas minimamente as seguintes validações:\n• CPF validado de acordo com seu dígito verificador;\n• CNS validado de acordo com seu dígito verificador;\n• CNES validado de acordo com o número de caracteres;\n• Registro de tempo (data e hora) validado de acordo com o calendário gregoriano (por exemplo,\n31/02/2010 seria uma data inválida).\nb) O S-RES deve impedir o registro de dados constatados como inválidos.\nNota: Caso o S-RES receba esses dados a partir de sistemas externos, os mesmos deverão ser\nigualmente validados.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 54
+  },
+  {
+    "id": "ECF.17.17",
+    "title": "Compatibilidade retroativa",
+    "description": "Condição: Existir uma versão anterior do mesmo S-RES já certificada pelo processo SBIS.\nO Manual do S-RES deve conter informações sobre a compatibilidade de sua arquitetura em relação à\núltima versão (imediatamente anterior) do S-RES certificado pelo processo SBIS, de forma que este\npossa processar os dados registrados em tal versão.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 54
+  },
+  {
+    "id": "ECF.17.18",
+    "title": "Idioma do S-RES",
+    "description": "Todos os dados e informações exibidas e controladas pelo S-RES (por exemplo, rótulos, mensagens\ncontroladas pelo S-RES, títulos de tela, descritivos, menus, etc), tanto em tela quanto em impressões,\ndeverão obrigatoriamente estar no idioma português do Brasil.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 54
+  },
+  {
+    "id": "ECF.17.19",
+    "title": "Mensagens do sistema",
+    "description": "Todas as mensagens sob controle do S-RES devem ser apresentadas em linguagem não técnica ao\nusuário, em português do Brasil. Mensagens técnicas (sistemas operacionais, banco de dados,\ncomponentes de segurança, etc) ou em outros idiomas e que possam ser tratadas pelo S-RES não\ndevem ser apresentadas em seu conteúdo original.",
+    "group": "ECF.17 - Estrutura, Metadados e Qualidade de Registros Clínicos",
+    "page": 54
+  },
+  {
+    "id": "ECF.18.04",
+    "title": "Impressão do prontuário do paciente",
+    "description": "a) O S-RES deve permitir a impressão do prontuário do paciente por meio de um único comando, sem a\nnecessidade de navegar entre diferentes telas ou partes do prontuário para impressão fracionada.\nb) O arquivo gerado deve indicar claramente em todas as páginas (por exemplo, por meio de um\ncabeçalho ou rodapé) a identificação do paciente (minimamente nome completo, sexo, data de\nnascimento e CPF) e da instituição de saúde que possui a guarda do prontuário (minimamente nome e\nCNPJ ou CNES).\nc) A funcionalidade de impressão do prontuário deve possuir um filtro para período de tempo (data\ninicial e data final) de forma a possibilitar a impressão parcial do prontuário do paciente.\nd) O arquivo gerado deverá atender à cronologia dos eventos, de forma que todos os registros estejam\nordenados em ordem cronológica de acordo com a data do evento e não com a data de registro.\ne) No arquivo gerado, todo campo não preenchido ou nulo deve ser omitido ou sinalizado por meio do\npreenchimento com um valor padrão, indicando que não houve preenchimento (por exemplo, \"não\npreenchido\").\nf) Todas as páginas do prontuário deverão ser numeradas no formato <número da página>/<total de\npáginas do prontuário>.\ng) Todos os documentos anexos ao prontuário do paciente, tais como laudos de exames, arquivos\nmultimídia e termos de consentimento, deverão ser exportados juntamente com o prontuário (por\nexemplo, no corpo do prontuário ou em uma pasta separada de anexos). Caso os anexos sejam\nexportados em uma pasta ou arquivo separado, os mesmos deverão ser referenciados no documento\nexportado cronologicamente de acordo com o momento em que foram anexados ao prontuário do\npaciente.\nNota 1: Em relação à cronologia, o S-RES pode agrupar registros que estão vinculados mantendo uma\napresentação de forma consolidada (por exemplo, apresentar o resultado de um exame juntamente à\nsolicitação do mesmo; balanço hídrico apresentado como uma tabela em série temporal, checagem de\nmedicamentos apresentada juntamente com a prescrição; etc.). Entretanto, a data/hora de cada registro\ndeve ser igualmente exibida.\nNota 2: Este requisito se aplica mesmo a sistemas que não constituam um prontuário completo do\npaciente. Por exemplo, sistemas de prescrição eletrônica devem oferecer o recurso de impressão do\nconjunto completo de prescrições realizadas para um paciente.",
+    "group": "ECF.18 - Direitos do Paciente",
+    "page": 56
+  },
+  {
+    "id": "ECF.18.05",
+    "title": "Recibo para impressão do prontuário do paciente",
+    "description": "a) Ao realizar a impressão do prontuário do paciente, o S-RES deve permitir que o usuário possa emitir\nautomaticamente um recibo (por exemplo, caso o prontuário tenha sido solicitado por terceiros).\nb) O recibo deverá ser parte integrante do prontuário, não podendo ser exportado sem que o recibo seja\ngerado.\nc) O recibo deve conter minimamente as seguintes informações:\n• Identificação do paciente (minimamente nome completo e CPF)\n• Identificação do solicitante da cópia do prontuário (minimamente nome completo e CPF)\n• Identificação do profissional responsável pela impressão ou geração do arquivo eletrônico (quando\nhouver)\n• Identificação da instituição responsável pela guarda do prontuário (minimamente nome e CNPJ ou\nCNES)\n• Indicação se o prontuário exportado é completo ou parcial\n• Período de tempo a que se referem as informações do prontuário exportado\n• Quantidade total de páginas do documento\n• Registro do tempo e local da impressão\n• Espaço para assinatura solicitante da cópia do prontuário\n• Justificativa ética ou aprovação para o uso secundário do prontuário solicitado.\n• Caso a impressão tenha utilizado filtros (por exemplo, incluir na impressão apenas os laudos ou\nprescrições), o recibo deve apresentar todos os filtros aplicados e não aplicados.\nd) O S-RES deve registrar no prontuário do paciente que a informação solicitada foi entregue e\nrecebida. Por exemplo, por meio do upload do recibo assinado ou ainda um checkbox indicando que o\ndocumento foi entregue.\nNota: Este requisito se aplica mesmo a sistemas que não constituam um prontuário completo do\npaciente. Por exemplo, sistemas de prescrição eletrônica devem oferecer o recurso de impressão do\nconjunto completo de prescrições realizadas para um paciente.",
+    "group": "ECF.18 - Direitos do Paciente",
+    "page": 57
+  },
+  {
+    "id": "ECF.19.01",
+    "title": "Parametrização de agravos de notificação compulsória",
+    "description": "a) O S-RES deve permitir a parametrização de agravos (diagnósticos) de notificação compulsória\n(comunicação obrigatória à uma autoridade de saúde) de acordo com a Portaria nº 264, de 17 de\nfevereiro de 2020 que altera a Portaria de Consolidação nº 4/GM/MS, de 28 de setembro de 2017 do\nMinistério de Saúde, ou outro documento oficial mais recente.\nb) Para cada diagnóstico, o S-RES deve permitir a indicação da periodicidade da notificação (imediata\nou semanal) e autoridade de saúde para a qual a notificação deverá ser enviada (Ministério da Saúde,\nSecretaria Estadual de Saúde ou Secretaria Municipal de Saúde).",
+    "group": "ECF.19 - Uso Secundário de Dados",
+    "page": 58
+  },
+  {
+    "id": "ECF.19.02",
+    "title": "Relatório para notificação compulsória de agravos",
+    "description": "a) O S-RES deve permitir a emissão de relatórios de agravos de notificação compulsória registrados no\nS-RES em um determinado período de tempo (por exemplo, últimas 24 horas ou últimos 7 dias).\nb) Para cada agravo identificado, esses relatórios devem conter minimamente os seguintes dados:\nCPF, CNS, descrição do agravo (código CID), indicação se o agravo é suspeito ou confirmado,\nendereço (incluindo o CEP) do paciente, médico responsável pela suspeita ou diagnóstico (nome e\nCRM/UF), data/hora da registro do agravo no S-RES, data/hora da emissão do relatório e\nestabelecimento de saúde (CNES).\nc) O S-RES deve permitir a impressão do relatório em um formato aberto (por exemplo, PDF ou XML).",
+    "group": "ECF.19 - Uso Secundário de Dados",
+    "page": 58
+  },
+  {
+    "id": "NGS1.01.01",
+    "title": "Versão do software",
+    "description": "a) O S-RES (conjunto de componentes principais) deve apresentar as informações de identificação do\nsoftware desenvolvido pelo fornecedor, contendo minimamente o nome do software, nome do\nfornecedor, identificação completa da versão e/ou release e/ou build. Essas informações deverão\ncorresponder à da versão certificada do produto, e será utilizada como referência em todos os\ndocumentos, selo, e outros documentos relacionados à certificação.\nb) Essas informações deverão estar disponíveis minimamente:\n• Na tela inicial do S-RES;\n• Nas telas de cada módulo (por exemplo, cabeçalho, rodapé ou ainda em um item de um menu), de\nmodo que quando o sistema esteja em uso essas informações estejam sempre acessíveis;\n• Impressões geradas oriundas do S-RES. Neste caso, tais informações deverão ser exibidas\nminimamente na última página do documento impresso (em um cabeçalho ou rodapé, por exemplo).\n• Arquivo de exportação da trilha de auditoria.",
+    "group": "NGS1.01 - Controle de versão do software",
+    "page": 61
+  },
+  {
+    "id": "NGS1.02.01",
+    "title": "Método de autenticação de pessoa",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) Todo usuário do S-RES deve ser identificado e autenticado antes de qualquer acesso a dados ou\nfuncionalidades do S-RES.\nb) Utilizar, em todos os processos autenticação de pessoa, no mínimo um dos seguintes métodos de\nautenticação de pessoa:\n• Digitação de um nome de usuário e senha secreta de acesso;\n• Certificado digital e PIN (Personal Identifier Number);\n• Validação biométrica associada ao PIN (Personal Identifier Number);\nc) As credenciais para autenticação no S-RES devem ser validadas após a submissão das mesmas ao\nserviço de autenticação do sistema no lado do servidor, evitando que a validação ocorra somente no\nlado do cliente.\nd) Em caso de aplicação móvel, a autenticação pode ser realizada no lado do cliente, caso haja uso do\naplicativo de forma off-line. No momento da sincronização dos dados, deve haver a autenticação no\nlado servidor antes do registro dos dados no sistema.\nNota: Quaisquer outras técnicas diferentes das exigidas acima, tais como OTP (one-time password) e\nCaptcha, são considerados complementares, podendo ser utilizados apenas em conjunto com um dos\nmétodos supracitados.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 62
+  },
+  {
+    "id": "NGS1.02.02",
+    "title": "Proteção dos parâmetros de autenticação de usuário",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES deve armazenar de forma protegida todos os dados ou parâmetros utilizados no processo de\nautenticação de usuário.\nMétodo: Nome de usuário e senha\na) A senha deve ser armazenada em banco de dados, de forma codificada por algoritmo de hash\naberto (público) de no mínimo 160 bits.\nb) As codificações das senhas de acesso dos usuários devem ser protegidas contra acesso não\nautorizado. Apenas o usuário do banco de dados utilizado pela aplicação deve ter acesso às mesmas.\nMétodo: Biometria (condição: somente para pessoas)\nc) Os templates biométricos das pessoas devem ser protegidos contra acesso não autorizado. Apenas\no usuário do banco de dados utilizado pela aplicação deve ter acesso aos mesmos.\nd) As amostras biométricas coletadas e transmitidas durante o processo de autenticação devem ser\nprotegidas contra acesso não autorizado.\ne) Em caso de aplicação móvel, deve ser utilizada a biometria do sistema operacional.\nMétodo: One-time password (OTP)\nf) As sementes de geração dos valores numéricos devem ser protegidas contra acesso não autorizado.\nApenas o usuário do banco de dados utilizado pela aplicação deve ter acesso às mesmas.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 63
+  },
+  {
+    "id": "NGS1.02.03",
+    "title": "Qualidade da senha",
+    "description": "Condição 1: Utilização de autenticação baseada no método de usuário e senha.\nCondição 2: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES deve exigir que toda senha de usuário seja definida seguindo minimamente os seguintes\ncritérios:\n• Pelo menos 8 caracteres\n• Pelo menos um caractere alfabético\n• Pelo menos um caractere numérico",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 63
+  },
+  {
+    "id": "NGS1.02.06",
+    "title": "Geração de senha para o usuário pelo administrador",
+    "description": "Condição 1: Utilização de autenticação baseada no método de usuário e senha.\nCondição 2: Para a modalidade Consultório Individual, esse requisito é aplicável apenas para S-RES\noferecido como SaaS.\nCondição 3: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) O S-RES deve permitir a geração de uma senha para um usuário pelo administrador do sistema.\nb) A senha pode ser definida de forma manual pelo administrador ou de forma automática pelo S-RES.\nc) O S-RES deve forçar que o usuário realize a troca de senha caso a mesma tenha sido definida\nmanualmente pelo administrador.\nd) A troca deve ocorrer imediatamente após o usuário acessar o S-RES pela primeira vez após a\ngeração da senha. Adicionalmente, nenhuma ação poderá ser efetuada pelo usuário no S-RES até que\no mesmo efetue a troca de senha.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 65
+  },
+  {
+    "id": "NGS1.02.08",
+    "title": "Troca de senha pelo próprio usuário",
+    "description": "Condição 1: Utilização de autenticação baseada no método de usuário e senha.\nCondição 2: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES deve permitir que um usuário efetue a troca de sua senha no sistema, sendo que a mesma\ndeve seguir as regras de parametrização da qualidade da senha.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 66
+  },
+  {
+    "id": "NGS1.02.11",
+    "title": "Igualdade de senhas",
+    "description": "Condição 1: Utilização de autenticação baseada no método de usuário e senha.\nCondição 2: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nEm todos os processos de troca de senha, o S-RES deve exigir que a nova senha do usuário seja\ndiferente da atual e da imediatamente anterior",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 68
+  },
+  {
+    "id": "NGS1.02.12",
+    "title": "Obtenção de nova senha",
+    "description": "Condição 1: Utilização de autenticação baseada no método de usuário e senha.\nCondição 2: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) O S-RES deve permitir que, na tela inicial de login no sistema, o usuário possa obter uma nova\nsenha (opção “esqueci a senha”).\nb) No momento em que o usuário solicitar a recuperação de senha, o S-RES deve realizar uma das\nseguintes opções:\n• Gerar uma nova senha automaticamente e enviá-la ao usuário, ou\n• Encaminhar ao usuário instruções para que o mesmo possa definir uma nova senha.\nc) A geração e envio da senha ou encaminhamento das instruções deve ser realizado por meio de um\ncanal (SMS ou e-mail, por exemplo) cuja identificação tenha sido registrada previamente no cadastro\ndo usuário.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 68
+  },
+  {
+    "id": "NGS1.02.13",
+    "title": "Controle de tentativas de login",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) O S-RES deve possuir, em todos os processos de autenticação de usuário, independentemente do\nmétodo utilizado, mecanismos para bloquear seu acesso após um número máximo configurável de\ntentativas consecutivas de login com autenticação inválida, que não exceda a 10 tentativas.\nb) Após o bloqueio da conta de um usuário, o sistema só deve permitir login deste após o seu\ndesbloqueio pelo administrador ou por algum método definido pelo sistema que impeça o acesso por\npessoas não autorizadas.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 68
+  },
+  {
+    "id": "NGS1.02.16",
+    "title": "Informações em autenticação inválida",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nEm caso de autenticação inválida em tentativa de acesso, a mensagem de erro emitida pelo sistema\npara o usuário não deve informar qual o motivo da falha da autenticação. Por exemplo, pode-se emitir\numa mensagem informando que os dados de autenticação estão incorretos, sem especificar que o\nusuário não existe ou que a senha está incorreta.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 69
+  },
+  {
+    "id": "NGS1.02.17",
+    "title": "Revelação de credenciais na interface de autenticação",
+    "description": "Condição 1: Utilização de autenticação baseada no método de usuário e senha.\nCondição 2: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) O S-RES deve impedir que a interface de usuário utilizada para digitação de credenciais de acesso\n(nome de usuário e senha, por exemplo) permita a memorização ou visualização de dados anteriores\n(lista de logins já digitados, lembrança automática de senhas associadas a um login, etc.).\nb) Toda e qualquer digitação direta de senhas deve ser feita por meio de máscara de caracteres que\nimpeça sua visualização por outras pessoas.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 70
+  },
+  {
+    "id": "NGS1.02.20",
+    "title": "Bloqueio ou encerramento por inatividade",
+    "description": "a) A sessão de usuário deve ser automaticamente bloqueada ou encerrada forçadamente pelo sistema\napós um período de inatividade.\nb) O período máximo de inatividade deve ser configurável e armazenado no banco de dados.\nc) Caso o S-RES possibilite ao usuário o desbloqueio de sessão, essa operação deve ser permitida\napenas quando o desbloqueio for realizado pelo mesmo usuário bloqueado. Para que o desbloqueio de\nsessão seja realizado, o sistema deve requerer novo processo de autenticação do usuário bloqueado.\nOutro usuário deve ter a possibilidade de encerrar a sessão bloqueada anteriormente (sem reativá-la)\npara que só então possa prosseguir com uma nova sessão.\nd) Após o bloqueio ou encerramento da sessão de usuário, as informações em tela não deverão mais\nestar visíveis, sendo necessária uma nova autenticação para a retomada da atividade.\ne) Não deve ser possível para qualquer usuário do sistema desativar ou desabilitar tais controles.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 71
+  },
+  {
+    "id": "NGS1.02.23",
+    "title": "Segurança contra roubo de sessão de usuário",
+    "description": "a) A sessão de comunicação remota entre cliente e servidor deve possuir controles de segurança que\nimpeçam o roubo ou reuso da sessão do usuário.\nb) As credenciais de acesso não devem ser transmitidas entre as partes na forma de texto claro.\nc) Deve haver controles que impeçam o reuso de identificadores de sessão do usuário (ataques de\nreplay e covert-channel) e roubo da sessão.\nd) Não deve ser possível para qualquer usuário do sistema desativar ou desabilitar tais controles.",
+    "group": "NGS1.02 - Identificação e autenticação de pessoas",
+    "page": 71
+  },
+  {
+    "id": "NGS1.03.01",
+    "title": "Impedir acesso por pessoas não autorizadas",
+    "description": "Todo acesso ou visualização de dados do S-RES deve ser realizado apenas por usuários previamente\nautorizados. Tal autorização deve ser provida por meio de permissões atribuídas a perfis de usuário.",
+    "group": "NGS1.03 - Autorização e controle de acesso",
+    "page": 72
+  },
+  {
+    "id": "NGS1.03.03",
+    "title": "Gerenciamento de perfis",
+    "description": "a) O S-RES deve permitir o gerenciamento (cadastro, ativação/inativação e alteração) de perfis, por\nmeio da aplicação.\nb) O S-RES deve permitir a atribuição de permissões específicas a um determinado perfil. Tais\npermissões podem ser pré-definidas no S-RES de acordo com as suas funcionalidades ou telas\noferecidas (por exemplo, permissão para realizar prescrição eletrônica, permissão para realização de\nagendamentos, etc.).",
+    "group": "NGS1.03 - Autorização e controle de acesso",
+    "page": 72
+  },
+  {
+    "id": "NGS1.03.07",
+    "title": "Atribuição de mais de um perfil para um usuário",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) O S-RES deve permitir que mais de um perfil possa ser atribuído a um usuário (por exemplo,\nprofissional de saúde e administrador).\nb) Tal atribuição deverá implicar na necessidade de escolha de um perfil pelo usuário no momento do\nlogin ou no acúmulo de permissões para o usuário de acordo com os perfis a ele atribuídos.",
+    "group": "NGS1.03 - Autorização e controle de acesso",
+    "page": 73
+  },
+  {
+    "id": "NGS1.03.08",
+    "title": "Gerenciamento de usuários",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES deve permitir o gerenciamento (cadastro, ativação/inativação e alteração de cadastro) de\nusuários, por meio da aplicação.",
+    "group": "NGS1.03 - Autorização e controle de acesso",
+    "page": 73
+  },
+  {
+    "id": "NGS1.03.09",
+    "title": "Identidade única da pessoa e responsabilização",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) Identidade única: toda pessoa usuária do S-RES deverá ser identificada individualmente.\nb) Vinculação a número legal e único: toda pessoa usuária do S-RES deverá ser vinculada\nminimamente a um documento de identificação pessoal unívoco segundo a legislação brasileira vigente\n(por exemplo, Número de Cadastro de Pessoa Física - CPF). Qualquer alteração de cadastro nesse\ndocumento deverá exigir uma justificativa no usuário.\nc) Unicidade de identificação de usuários: a informação de identificação de tal documento deverá ser\nvalidada em todos os processos de inclusão ou alteração de pessoas para garantir a unicidade, ou\nseja, o S-RES não deve permitir a associação de um mesmo documento de identificação a dois\nusuários no sistema.\nd) Exclusão de usuários: Para fins de responsabilização, não deve ser possível remover o cadastro ou\no vínculo de um usuário a um profissional, caso alguma operação tenha sido realizada pelo mesmo.\ne) Unicidade em modalidade SaaS: caso o S-RES opere na modalidade SaaS, a unicidade do\nidentificador da pessoa deve ser por organização.",
+    "group": "NGS1.03 - Autorização e controle de acesso",
+    "page": 74
+  },
+  {
+    "id": "NGS1.03.10",
+    "title": "Usuário mínimo ativo",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES deve garantir que haja ao menos um usuário ativo com perfil de administrador e/ou gestor de\nacessos (por exemplo, por meio da criação de um usuário administrador fixo que não pode ser\ninativado ou ter suas permissões alteradas).",
+    "group": "NGS1.03 - Autorização e controle de acesso",
+    "page": 74
+  },
+  {
+    "id": "NGS1.03.11",
+    "title": "Restrição de autoconcessão de direitos",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\nO S-RES não deve permitir que usuários com permissão de gerenciamento de usuários e perfis\npossam alterar permissões de acesso de seu próprio usuário no S-RES (autoconcessão).",
+    "group": "NGS1.03 - Autorização e controle de acesso",
+    "page": 74
+  },
+  {
+    "id": "NGS1.04.01",
+    "title": "Geração de cópia de segurança",
+    "description": "a) O S-RES deve permitir a geração de cópia de segurança (\"backup full\"), pela aplicação ou SGBD,\ncontendo informações suficientes para restauração.\nb) A geração de cópia de segurança deve exportar os atributos de segurança e metadados em\nconjunto com os dados.\nNota: Considera-se como atributos de segurança todos os parâmetros e configurações existentes.",
+    "group": "NGS1.04 - Disponibilidade do RES",
+    "page": 75
+  },
+  {
+    "id": "NGS1.04.03",
+    "title": "Sigilo da cópia de segurança",
+    "description": "O S-RES (aplicação ou SGBD) deve garantir o sigilo de suas cópias de segurança (por exemplo,\nrealizando encriptação automática).",
+    "group": "NGS1.04 - Disponibilidade do RES",
+    "page": 75
+  },
+  {
+    "id": "NGS1.04.04",
+    "title": "Restauração de cópia de segurança",
+    "description": "a) O S-RES deve permitir a restauração da cópia de segurança, pela aplicação ou SGBD.\nb) Na restauração de uma cópia de segurança os atributos de segurança e metadados devem ser\nautomaticamente recuperados, sem a intervenção do administrador.",
+    "group": "NGS1.04 - Disponibilidade do RES",
+    "page": 75
+  },
+  {
+    "id": "NGS1.04.05",
+    "title": "Integridade na restauração da cópia de segurança",
+    "description": "a) O S-RES deve possuir controle de integridade da cópia de segurança.\nb) A verificação da integridade deverá ocorrer durante a restauração da cópia, gerando um alerta caso\nocorra alguma falha. O processo de restauração deve garantir sua completude de forma que toda\ninformação seja restaurada. Caso haja algum erro durante a restauração, nenhuma informação deverá\nentão ser restaurada, retornando-se, portanto, ao estado anterior (rollback).",
+    "group": "NGS1.04 - Disponibilidade do RES",
+    "page": 75
+  },
+  {
+    "id": "NGS1.04.06",
+    "title": "Alerta de limiar de ocupação",
+    "description": "Condição: S-RES não dispõe de infraestrutura com espaço de armazenamento dinâmico.\na) S-RES deve permitir o gerenciamento do espaço de armazenamento de registros por meio da\nconfiguração de um limiar de ocupação.\nb) O S-RES deve ainda permitir a configuração de um ou mais usuários com perfil de administrador do\nsistema que deverão receber uma notificação do S-RES no caso desse limite de ocupação ser\natingido.",
+    "group": "NGS1.04 - Disponibilidade do RES",
+    "page": 75
+  },
+  {
+    "id": "NGS1.05.01",
+    "title": "Segurança da comunicação com componente de interação com o usuário",
+    "description": "a) A sessão de comunicação entre o componente de interação com o usuário (ex.: browser ou\nexecutável cliente) e os outros componentes do S-RES (ex.: servidor de aplicação, banco de dados,\netc) deve oferecer os seguintes serviços de segurança: autenticação do servidor, integridade dos\ndados e confidencialidade dos dados.\nb) O serviço de segurança empregado deve implementar criptografia dos dados em trânsito (por\nexemplo, uso de HTTPS).",
+    "group": "NGS1.05 - Comunicação entre componentes do S-RES",
+    "page": 76
+  },
+  {
+    "id": "NGS1.05.02",
+    "title": "Processamento de dados no lado servidor",
+    "description": "Condição: S-RES em arquitetura Web.\na) Todo processamento (modificação) de dados de RES deve ocorrer no lado do servidor. Todos os\ndados apresentados no lado cliente devem ter sido gerados e processados no lado servidor.\nb) Todos os processos de validação de dados devem ser realizados no lado do servidor.\nNota: Opcionalmente, por questões de performance, poderá haver validação de dados inicialmente no\nlado cliente desde que seguida de validação no lado do servidor.",
+    "group": "NGS1.05 - Comunicação entre componentes do S-RES",
+    "page": 76
+  },
+  {
+    "id": "NGS1.05.03",
+    "title": "Segurança da comunicação entre componentes",
+    "description": "Condição: S-RES ser composto por componentes distribuídos.\nA comunicação entre componentes distribuídos (como, por exemplo, entre a aplicação e o banco de\ndados) deve oferecer os seguintes serviços de segurança: autenticação dos parceiros (ambas as\npartes), integridade dos dados e confidencialidade dos dados (criptografia).\nNota: A segurança pode ser aplicada ao canal de comunicação ou às mensagens trocadas.",
+    "group": "NGS1.05 - Comunicação entre componentes do S-RES",
+    "page": 76
+  },
+  {
+    "id": "NGS1.05.04",
+    "title": "Integridade e origem de componentes dinâmicos",
+    "description": "Condição: S-RES utilizar componentes que exijam download (descarregamento do servidor para o\ncliente) para sua execução (ex.: ActiveX, Applet, aplicações para tablet, etc) por parte do usuário.\nPossuir controle de integridade e possibilidade de verificação da origem/autoria (ex.: pelo uso de\nassinatura digital do componente) de componentes que exijam download para sua execução.",
+    "group": "NGS1.05 - Comunicação entre componentes do S-RES",
+    "page": 76
+  },
+  {
+    "id": "NGS1.06.01",
+    "title": "Utilização de SGBD",
+    "description": "a) Todos os dados de RES em S-RES devem ser armazenados integral e exclusivamente por um\nSistema de Gerenciamento de Banco de Dados (SGBD) que contemple minimamente o sigilo dos\ndados.\nb) Arquivos e documentos anexados ou gerados pelo S-RES (por exemplo, laudos em PDF, áudios,\nvídeos, etc.) podem, opcionalmente, ser armazenados em estrutura de diretórios, desde que o S-RES\ngaranta o sigilo desses documentos de forma que os mesmos somente possam ser visualizados por\nmeio de seu acesso pelo S-RES. Adicionalmente, o nome dos arquivos e diretórios não podem conter\nqualquer informação que permita a identificação de seu conteúdo.",
+    "group": "NGS1.06 - Segurança de dados",
+    "page": 77
+  },
+  {
+    "id": "NGS1.06.03",
+    "title": "Validação de dados de entrada",
+    "description": "Os dados inseridos pelo usuário nos campos de entrada (inputs, caixas de texto, etc) devem ser\nvalidados antes de serem processados, de forma a prevenir ataques de buffer overflow e injeção de\ndados.",
+    "group": "NGS1.06 - Segurança de dados",
+    "page": 77
+  },
+  {
+    "id": "NGS1.06.04",
+    "title": "Segregação dos dados por organização",
+    "description": "Condição: S-RES ofertado na modalidade SaaS.\nTodos os dados do RES devem ser segregados por organização, ou seja, nenhum dado do RES de\numa organização pode ser acessado ou visualizado por usuário de outra organização, salvo quando\nconsentido pelo paciente segundo acordo de privacidade.\nNota: A regra não se aplica obrigatoriamente para usuários de TI ou administrativos que sejam\nresponsáveis pela gestão e controle centralizado (multi-organização).",
+    "group": "NGS1.06 - Segurança de dados",
+    "page": 77
+  },
+  {
+    "id": "NGS1.07.01",
+    "title": "Auditoria contínua",
+    "description": "O S-RES deve gerar registros de auditoria de forma contínua e permanente, não sendo permitida a sua\ndesativação ou interrupção, ainda que temporária.",
+    "group": "NGS1.07 - Auditoria",
+    "page": 78
+  },
+  {
+    "id": "NGS1.07.02",
+    "title": "Proteção dos registros de auditoria",
+    "description": "a) Os registros de auditoria devem ser protegidos contra acesso não autorizado e contra qualquer tipo\nde alteração.\nb) Apenas usuários com perfil de auditor ou, na ausência deste, o administrador do sistema, podem ter\nacesso (consulta) a esses dados.",
+    "group": "NGS1.07 - Auditoria",
+    "page": 78
+  },
+  {
+    "id": "NGS1.07.03",
+    "title": "Eventos registrados na trilha de auditoria",
+    "description": "O S-RES deverá registrar em trilha de auditoria minimamente os seguintes tipos de eventos, quando\ncontemplados pelo sistema:\na) Quanto ao RES:\n• Criação, duplicação, consulta, inativação de registros do RES;\n• Importação e exportação de dados;\n• Impressão de registros do RES;\n• Solicitação de acesso de emergência a um prontuário;\n• Registro ou alteração de termos de consentimento;\n• Criação, inativação e alterações de regras de apoio à decisão clínica (por exemplo, alteração de regra\nde sexo x diagnóstico, por exemplo);\nb) Quanto às ações de usuário:\n• Tentativas de autenticação de usuário, com ou sem sucesso;\n• Troca de senha;\n• Realização de assinatura digital;\n• Validação de assinatura digital;\n• Falha na realização ou validação de assinatura digital;\n• Registro de solicitação de esquecimento.\nc) Quanto às ações operacionais:\n• Atividades de gerenciamento de usuários e perfis, incluindo inativação/bloqueio e\nativação/desbloqueio de conta de usuário;\n• Realização e restauração de cópia de segurança.",
+    "group": "NGS1.07 - Auditoria",
+    "page": 79
+  },
+  {
+    "id": "NGS1.07.05",
+    "title": "Informações do registro de auditoria",
+    "description": "O S-RES deve registrar, para cada registro de auditoria, minimamente as seguintes informações:\n• Número de identificação unívoca do registro da trilha;\n• Data e hora do evento;\n• Tipo de evento (por exemplo: criação de atendimento, acesso ao prontuário, acesso a documento de\nsumário de alta, impressão de documento, troca de senha, etc.);\n• Identificação do componente gerador do evento (endereço IP ou MAC address, por exemplo);\n• Identificação do usuário gerador do evento, quando aplicável;\n• Identificador único e permanente do registro afetado pelo evento (por exemplo, identificador do\npaciente cujo prontuário foi acessado);\n• Informações complementares relevantes sobre o evento (ex.: motivo da falha na validação de\nassinatura digital, descrição do erro relativo à execução de processos operacionais, etc).",
+    "group": "NGS1.07 - Auditoria",
+    "page": 80
+  },
+  {
+    "id": "NGS1.07.06",
+    "title": "Privacidade do paciente na trilha de auditoria",
+    "description": "Dados clínicos ou dados de identificação do paciente não poderão ser registrados na trilha de auditoria.",
+    "group": "NGS1.07 - Auditoria",
+    "page": 81
+  },
+  {
+    "id": "NGS1.07.07",
+    "title": "Visualização dos registros da trilha de auditoria",
+    "description": "a) O S-RES deve possuir uma interface na aplicação para visualização dos registros de auditoria em\nordem cronológica.\nb) Todos os registros da trilha de auditoria devem ser passíveis de visualização por meio dessa\ninterface.\nc) Tal interface deve permitir a filtragem de registros minimamente por data, evento, identificador único\ne permanente do usuário e identificador único e permanente do registro afetado (por exemplo,\nidentificador do paciente).",
+    "group": "NGS1.07 - Auditoria",
+    "page": 81
+  },
+  {
+    "id": "NGS1.08.01",
+    "title": "Tópicos dos manuais",
+    "description": "a) O S-RES deve possuir manuais que apresentem minimamente as seguintes informações:\n• Instruções de uso do S-RES para os usuários contemplando todos os perfis/papéis existentes (por\nexemplo: administrador, operador, operador de backup, etc);\n• Visão geral do S-RES, incluindo formas de operação, requisitos do ambiente computacional;\n• Instalação e configuração do S-RES;\n• Instalação e configuração dos componentes complementares e/ou distribuídos (ex: SGBD, sistema\noperacional, etc);\n• Recomendação sobre a forma de configuração segura do S-RES e componentes complementares\ne/ou distribuídos, e forma de operação segura do S-RES;\n• Instruções explicitando quaisquer limitações e restrições relacionadas à compatibilidade do S-RES\ne/ou seu funcionamento (por exemplo, mídias compatíveis para uso do certificado digital);\n• Compatibilidade com versões anteriores do S-RES.\nb) Os manuais poderão ser apresentados em documentos separados ou em um mesmo documento\ndividido em diferentes capítulos, em suporte em papel e/ou eletrônico. Essa separação deve incluir\nminimamente os temas: instalação, operação, administração e recomendações de segurança.\nNota 1: Os manuais podem ser disponibilizados em quaisquer formatos abertos e inteligíveis, tais como\ntexto (impresso ou eletrônico), audiovisual, etc.\nNota 2: No caso de SaaS, os manuais dirigidos à instalação e configuração do S-RES e de seus\ncomponentes podem ficar restritos ao fornecedor (administrador da plataforma), sendo dispensada a\nsua disponibilização aos usuários finais.",
+    "group": "NGS1.08 - Documentação",
+    "page": 82
+  },
+  {
+    "id": "NGS1.08.02",
+    "title": "Referência à versão do software na documentação",
+    "description": "Todos os manuais devem indicar, no início do documento, seu versionamento documental, bem como\na identificação da versão do S-RES a que se referem.",
+    "group": "NGS1.08 - Documentação",
+    "page": 82
+  },
+  {
+    "id": "NGS1.08.03",
+    "title": "Operações de backup",
+    "description": "Condição: S-RES cuja operação de backup é realizada pelo próprio fornecedor do sistema ou pelo\nestabelecimento de saúde.\na) O manual de instalação deve informar como realizar a configuração de um usuário com permissão\nde operação de backup.\nb) O manual de instalação deve informar como configurar o SGBD de forma que as atividades de\nexportação e restauração de uma cópia de segurança dos dados possa ser realizada somente pelo\nusuário com permissão de operação de backup.\nc) Os manuais pertinentes devem conter indicações de cautela caso existam outros usuários com\npermissão de geração ou restauração de cópia de segurança (ex.: usuário 'sa' ou equivalente).\nd) Caso o S-RES não possua a funcionalidade de exportação e restauração em sua interface\ndiretamente, deve referenciar em seu manual procedimento ou link do fabricante do SGBD contendo\ninformações pertinentes a execução destas tarefas.",
+    "group": "NGS1.08 - Documentação",
+    "page": 83
+  },
+  {
+    "id": "NGS1.08.04",
+    "title": "Restrição de acesso a entidades não autenticadas e autorizadas",
+    "description": "O manual de instalação deve informar como configurar o SGBD e todos os demais componentes\ncomplementares e/ou distribuídos do S-RES de forma a impedir o acesso de entidades (usuários ou\noutros sistemas) não autenticadas ou não autorizadas pelo controle de acesso.",
+    "group": "NGS1.08 - Documentação",
+    "page": 83
+  },
+  {
+    "id": "NGS1.08.05",
+    "title": "Configuração da segurança da comunicação entre componentes",
+    "description": "Condição: S-RES ser composto por componentes distribuídos.\nO manual de instalação deve informar que a comunicação entre os componentes distribuídos do S-\nRES deve implementar os serviços de segurança de autenticação de parceiro, integridade e sigilo dos\ndados, e dar orientações para tal configuração.",
+    "group": "NGS1.08 - Documentação",
+    "page": 83
+  },
+  {
+    "id": "NGS1.08.06",
+    "title": "Sincronização de relógio",
+    "description": "O manual de administração e operação deve informar ao administrador que os componentes\ncomplementares e/ou distribuídos do S-RES devem estar com seus relógios sincronizados e\nreferenciados ao UTC (Coordinated Universal Time). O manual deve também informar de que forma\nesta sincronização pode ser configurada no ambiente computacional.",
+    "group": "NGS1.08 - Documentação",
+    "page": 83
+  },
+  {
+    "id": "NGS1.08.07",
+    "title": "Guarda da cópia de segurança",
+    "description": "O manual de operação deve informar que as cópias de segurança do RES devem ser guardadas em\nlocal físico ou lógico seguro, em ambiente físico distinto afastado do local original, em repositório\nprovido de controle de acesso e com garantia de sigilo.",
+    "group": "NGS1.08 - Documentação",
+    "page": 83
+  },
+  {
+    "id": "NGS1.08.08",
+    "title": "Segregação dos componentes",
+    "description": "Condição: S-RES composto por componentes distribuídos.\na) O manual de instalação deve informar claramente se o S-RES possui uma segregação lógica e\nfísica, se for o caso, dos diferentes componentes do sistema, tais como servidor de banco de dados,\nservidor de aplicação, servidor de autenticação, servidor de backup, servidor de validação de\ncertificados digitais, etc.\nb) O manual deve exemplificar uma ou mais arquiteturas de configuração, propiciando o atendimento\ndo cenário de componentes distribuídos.\nc) O manual deve conter um diagrama que represente a comunicação entre componentes e seus\nrespectivos métodos de comunicação segura.",
+    "group": "NGS1.08 - Documentação",
+    "page": 84
+  },
+  {
+    "id": "NGS1.08.09",
+    "title": "Importação de dados de dispositivos externos de saúde",
+    "description": "Condição: possibilidade de importação automática de dados de dispositivos externos de saúde.\na) O manual deve indicar os procedimentos necessários para importação, incluindo parametrização\nquando aplicável.\nb) O manual deve conter um aviso de que, em caso de importação de dados de dispositivos externos\nde saúde, é necessário que exista um termo de responsabilidade referente à aferição e calibração\nperiódica desses dispositivos, ou que haja um profissional de saúde que valide essas informações\nantes de sua aceitação pelo S-RES.",
+    "group": "NGS1.08 - Documentação",
+    "page": 84
+  },
+  {
+    "id": "NGS1.08.10",
+    "title": "Idioma",
+    "description": "Deve haver versão em Português do Brasil para todos os manuais do S-RES.",
+    "group": "NGS1.08 - Documentação",
+    "page": 84
+  },
+  {
+    "id": "NGS1.08.11",
+    "title": "Recomendações sobre configurações de segurança",
+    "description": "Os manuais devem conter informações, alertas e/ou recomendações sobre configurações relacionadas\nà segurança do S-RES (por exemplo, tempo máximo para periodicidade de troca de senha, tempo\nmáximo para expiração de sessão, etc.).",
+    "group": "NGS1.08 - Documentação",
+    "page": 84
+  },
+  {
+    "id": "NGS1.08.12",
+    "title": "Histórico de alteração",
+    "description": "Gerar e manter documentação contendo o histórico descritivo das alterações realizadas no S-RES\n(\"release notes\"), contendo a data, modificações e responsável, além de permitir a inclusão do impacto\ndas alterações (módulos, funções, serviços afetados, etc) e restrições de compatibilidade, quando\nhouver.",
+    "group": "NGS1.08 - Documentação",
+    "page": 84
+  },
+  {
+    "id": "NGS1.09.01",
+    "title": "Fonte temporal",
+    "description": "a) Todo registro de tempo do S-RES deverá ser baseado em uma fonte de referência temporal\nconfigurável, ou seja, utilizar a referência de tempo do servidor e não da estação do usuário, exceto no\ncaso de aplicação “desktop” (onde o sistema está em um único computador, sem servidor separado).\nb) O registro de tempo deve ser contínuo, utilizando o protocolo de sincronismo de tempo NTP.",
+    "group": "NGS1.09 - Tempo",
+    "page": 85
+  },
+  {
+    "id": "NGS1.09.02",
+    "title": "Uniformidade da representação para exportação de tempo",
+    "description": "Na exportação de dados do RES, todos os registros de tempo devem ser apresentados no formato\nRFC 3339.",
+    "group": "NGS1.09 - Tempo",
+    "page": 85
+  },
+  {
+    "id": "NGS1.09.03",
+    "title": "Registro de tempo no banco de dados",
+    "description": "Todo registro de tempo deve ser armazenado no banco de dados de acordo com a referência temporal\nconfigurada no servidor em uma estrutura lógica que inclua dia, mês, ano, hora, minuto, segundo\n(quando aplicável), milissegundo (quando aplicável) e fuso horário (UTC).",
+    "group": "NGS1.09 - Tempo",
+    "page": 85
+  },
+  {
+    "id": "NGS1.09.04",
+    "title": "Uniformidade da representação para entrada de tempo",
+    "description": "a) Toda entrada de data completa deve respeitar a sequência dia seguido do mês seguido do ano.\nb) Toda entrada de horário deve respeitar a sequência hora seguida dos minutos.",
+    "group": "NGS1.09 - Tempo",
+    "page": 85
+  },
+  {
+    "id": "NGS1.09.05",
+    "title": "Uniformidade da representação para exibição de tempo",
+    "description": "a) Toda exibição (em tela ou impressão) de data completa deve respeitar a sequência dia seguido do\nmês seguido do ano.\nb) Toda exibição (em tela ou impressão) de horário deve respeitar a sequência hora seguida dos\nminutos. Opcionalmente, pode-se exibir ainda o fuso horário (UTC), segundos e milissegundos.",
+    "group": "NGS1.09 - Tempo",
+    "page": 85
+  },
+  {
+    "id": "NGS1.09.06",
+    "title": "Time zone e local da instituição de saúde",
+    "description": "Condição: S-RES permite que o servidor de aplicação e/ou banco de dados esteja em uma localidade\ndiferente daquela em que o S-RES é utilizado por seus usuários.\na) O S-RES deve permitir a parametrização da time zone e local onde se encontra a instituição de\nsaúde.\nb) A exibição de registro de tempo, tanto em tela quanto em impressão, deve respeitar a UTC indicada\nna parametrização, independentemente da localização do servidor. Ou seja, caso o registro de tempo\ntenha sido registrado no banco de dados de acordo com a UTC da localização do servidor, o S-RES\ndeverá converter automaticamente tal registro de acordo com a time zone da instituição.",
+    "group": "NGS1.09 - Tempo",
+    "page": 85
+  },
+  {
+    "id": "NGS1.09.07",
+    "title": "Ajuste automático de horários",
+    "description": "a) O S-RES deverá alertar o usuário quando da programação de qualquer atividade (ex.: aprazamento\nde medicação, agendamento de exames, etc) que seja afetada pela mudança de fuso horário\ndecorrente do início ou término de horário de verão.\nb) O sistema deve permitir o ajuste automático dos horários afetados pela mudança por meio de uma\nparametrização que indique se tal ajuste deverá ou não ocorrer. Por exemplo, há um medicamento a\nser administrado às 02h00 da manhã. Ao entrar no horário de verão, o S-RES ajustaria o horário para\n01h00 da manhã.",
+    "group": "NGS1.09 - Tempo",
+    "page": 86
+  },
+  {
+    "id": "NGS1.11.01",
+    "title": "Concordância com termos de uso",
+    "description": "Condição: Para a modalidade de Receita Digital, esse requisito se aplica apenas aos sistemas que\npodem operar de forma autônoma e independente (stand-alone).\na) O S-RES deve exibir imediatamente após o primeiro acesso do usuário no sistema, um termo de\nconcordância sobre o uso do sistema e as políticas de privacidade sobre o tratamento apropriado das\ninformações pessoais e de saúde, alertando para o devido cuidado visando a confidencialidade dos\ndados e as consequências do uso inadequado dos mesmos.\nb) O usuário só deve poder prosseguir após aceitar explicitamente as condições ali dispostas.\nc) A concordância com os termos deverá ser repetida obrigatoriamente a cada alteração nas políticas\nde uso.",
+    "group": "NGS1.11 - Privacidade",
+    "page": 86
+  },
+  {
+    "id": "NGS1.11.05",
+    "title": "Consentimento do paciente para acesso a dados pessoais",
+    "description": "a) O S-RES deve permitir o registro de um ou mais consentimentos do paciente referentes ao propósito\nde uso de suas informações pessoais de saúde e profissionais autorizados a acessá-las.\nb) O S-RES deve permitir o upload de consentimentos assinados e digitalizados.\nc) O S-RES deve permitir indicar o status do consentimento (autorizado, não autorizado ou revogado).\nd) O S-RES deve permitir indicar se o consentimento foi assinado pelo próprio paciente ou por seu\nrepresentante legal, permitindo ainda registrar, para o segundo caso, a identificação do representante\n(nome, CPF e CNS) e seu grau de relacionamento com o paciente.",
+    "group": "NGS1.11 - Privacidade",
+    "page": 87
+  },
+  {
+    "id": "NGS1.11.06",
+    "title": "Revogação de consentimentos do paciente para acesso a dados pessoais",
+    "description": "a) O S-RES deve permitir efetuar a revogação de um consentimento para acesso a dados pessoais\npreviamente registrado.\nb) A revogação do consentimento deve ser registrada e visualizada, tanto em tela quanto impressão,\nindicando, minimamente, o registro de tempo da mudança, profissional responsável e status anterior e\nposterior à mudança.\nc) Uma vez que um consentimento foi autorizado pelo paciente e registrado no S-RES, esse não\npoderá ter seu registro ou conteúdo alterado (por exemplo, alteração do texto do consentimento ou do\ndocumento anexado durante upload). Qualquer necessidade de alteração deverá implicar na\nrevogação do consentimento e registro de um novo.",
+    "group": "NGS1.11 - Privacidade",
+    "page": 87
+  },
+  {
+    "id": "NGS1.12.01",
+    "title": "Regras para correção de dados já finalizados",
+    "description": "Condição: S-RES permite a alteração de registros clínicos já finalizados.\na) A correção de um dado do prontuário e/ou registro clínico só poderá ser feita pelo próprio autor.\nb) Qualquer correção de um dado do prontuário e/ou registro clínico já finalizado deve implicar na\ngeração de uma nova versão para o mesmo.\nc) Toda correção de um dado do prontuário e/ou registro clínico deve exigir justificativa do usuário.\nd) A versão anterior à correção deve ser mantida no prontuário do paciente com status de inativa.\ne) Ao acessar a versão atual do registro, o S-RES deve indicar que o mesmo possui versões anteriores\ne deve permitir que tais versões sejam facilmente acessadas.\nNota: Consideram-se como finalizados os registros que foram concluídos e liberados pelo profissional.",
+    "group": "NGS1.12 - Integridade",
+    "page": 89
+  },
+  {
+    "id": "NGS1.12.03",
+    "title": "Inativação de registros clínicos já finalizados",
+    "description": "a) O S-RES deve permitir a inativação de registros de dados clínicos e atendimentos previamente\narmazenados e finalizados (liberados) no sistema. Tais registros incluem, mas não se limitam a:\nprescrições, sinais vitais, diagnósticos, alergias e documentos clínicos (anamnese e sumário de alta,\npor exemplo).\nb) Toda inativação de registros de dados clínicos ou atendimentos deve exigir uma justificativa ao\nusuário. A inativação só poderá ser concluída após indicação da justificativa.\nc) A inativação de um registro deve alterar seu respectivo status para inativo (ou outro termo de mesmo\nsignificado) e registrar a data/hora e usuário responsável pela inativação.\nd) Todos os dados registrados no S-RES e considerados como finalizados/definitivos/liberados devem\nser mantidos permanentemente. Dessa forma, registros inativos devem continuar vinculados ao\nprontuário do respectivo paciente e ser passíveis de visualização tanto em tela quanto exportação,\nincluindo data/hora, profissional responsável e justificativa da inativação.\ne) Qualquer registro que tenha sido inativado deve ter seu status de inativo apresentado de forma clara\ne destacada tanto em tela quanto exportação, de forma a deixar evidente o conteúdo que está inativo\n(tachando o texto, por exemplo).",
+    "group": "NGS1.12 - Integridade",
+    "page": 90
+  },
+  {
+    "id": "NGS2.01.01",
+    "title": "Certificado digital ICP- Brasil",
+    "description": "O S-RES deve permitir que certificados digitais ICP-Brasil possam ser utilizados por profissionais de\nsaúde para o processo de assinatura digital de documentos do prontuário do paciente, atendendo às\nnormas de uso definidas pela ICP-Brasil na utilização desses certificados.",
+    "group": "NGS2.01 - Certificado Digital",
+    "page": 91
+  },
+  {
+    "id": "NGS2.01.02",
+    "title": "Validação do CPF do usuário",
+    "description": "O S-RES deverá permitir o uso de um certificado digital (assinatura digital e autenticação no S-RES) por\num usuário apenas se o CPF informado no cadastro deste usuário for idêntico ao identificado no\ncertificado digital utilizado. Dessa forma, a cada processo de uso do certificado digital deverá ser\nverificado se o CPF do usuário executando o processo corresponde ao CPF contido no certificado\ndigital utilizado, e o processo só será finalizado com sucesso em caso de igualdade dos CPFs.\nNota: Opcionalmente, o S-RES poderá exigir que no momento do cadastro do usuário faça-se uma\nrestrição a um ou mais certificados digitais específicos, por exemplo fornecendo o número serial dos\nmesmos.",
+    "group": "NGS2.01 - Certificado Digital",
+    "page": 91
+  },
+  {
+    "id": "NGS2.01.03",
+    "title": "Validação do certificado digital antes do uso",
+    "description": "a) O S-RES deve validar o certificado digital e sua cadeia de certificação antes de sua utilização ou\nimediatamente após sua utilização. A validação do certificado digital envolve a validação criptográfica,\nverificação de validade e revogação, inclusive dos certificados da sua cadeia de certificação.\nb) A validação deve ocorrer no lado do servidor utilizando-se os certificados raiz de confiança\nconfigurados no servidor. Dessa forma, apenas certificados raiz existentes no repositório gerenciado\npodem ser utilizados para atividades de autenticação e/ou assinatura.\nNota: Em caso de S-RES local, não existe segregação entre servidor e cliente.",
+    "group": "NGS2.01 - Certificado Digital",
+    "page": 91
+  },
+  {
+    "id": "NGS2.01.05",
+    "title": "Compatibilidade com diferentes Autoridades Certificadoras",
+    "description": "O S-RES deve ser capaz de produzir assinaturas geradas por certificados digitais emitidos por pelo\nmenos duas ACs de 1º nível (empresas distintas), para cada tipo de mídia aplicável (por exemplo:\ncartão, token, HSM, chaves em software e PSC).",
+    "group": "NGS2.01 - Certificado Digital",
+    "page": 91
+  },
+  {
+    "id": "NGS2.02.01",
+    "title": "Formato de assinatura",
+    "description": "O S-RES deve gerar assinaturas digitais nos formatos CAdES, XAdES ou PAdES seguindo,\nminimamente, a política AD-RB.",
+    "group": "NGS2.02 - Assinatura Digital",
+    "page": 92
+  },
+  {
+    "id": "NGS2.02.02",
+    "title": "Verificação do propósito do certificado digital para assinatura",
+    "description": "Antes da realização de uma assinatura digital, o S-RES deve verificar se o certificado digital a ser\nutilizado possui propósito de uso para assinatura digital, ou seja, se o campo key usage inclui os\natributos Digital Signature e NonRepudiation e verificar se o certificado digital é compatível com o\npadrão ICP-Brasil de assinatura digital tipo A1, A2, A3 ou A4.",
+    "group": "NGS2.02 - Assinatura Digital",
+    "page": 92
+  },
+  {
+    "id": "NGS2.02.03",
+    "title": "Instante da assinatura",
+    "description": "O S-RES deve incluir em toda assinatura realizada:\n• no caso do formato CMS/CAdES, o atributo id-signingTime;\n• no caso do formato XMLDSIG/XAdES, a propriedade SigningTime;\n• no caso do formato PAdES, a entrada no dicionário de assinatura chamada de “M”.\nEste atributo representa o instante de assinatura (signingTime ou “M”) adotado pelo signatário.",
+    "group": "NGS2.02 - Assinatura Digital",
+    "page": 92
+  },
+  {
+    "id": "NGS2.02.04",
+    "title": "Visualização das informações a serem assinadas",
+    "description": "a) O S-RES deve permitir a visualização das informações a serem assinadas antes da sua assinatura.\nb) O sistema deverá exibir apenas as informações que realmente serão assinadas, excluindo-se\nquaisquer informações de outras telas adjacentes ou aspectos relacionados à interface (como botões\nou menus).",
+    "group": "NGS2.02 - Assinatura Digital",
+    "page": 92
+  },
+  {
+    "id": "NGS2.02.06",
+    "title": "Aviso de registro pendente de assinatura",
+    "description": "Condição: S-RES permite a existência de pendência de assinatura digital.\na) Caso um determinado profissional deixe um registro sem assinatura digital, o S-RES deve notificá-lo\nno momento em que o mesmo sair da tela em que o registro está sendo apresentado, mesmo em caso\nde logoff ou fechamento da aplicação.\nb) Após o login por um profissional de saúde, o S-RES deve apresentar uma lista com todos os\nregistros pendentes de assinatura existentes no sistema e que são de responsabilidade deste\nprofissional, possibilitando a abertura e posterior assinatura do documento a partir da lista apresentada.\nO sistema deve ainda permitir o acesso à essa lista por vontade do profissional a qualquer momento.",
+    "group": "NGS2.02 - Assinatura Digital",
+    "page": 92
+  },
+  {
+    "id": "NGS2.02.09",
+    "title": "Informações sobre assinatura",
+    "description": "a) O S-RES deve exibir uma indicação de que um determinado documento foi assinado digitalmente\n(por exemplo, exibindo um status de “assinado”).\nb) O S-RES deve ainda permitir que o usuário possa visualizar por meio da aplicação as informações\nsobre a assinatura (minimamente quais profissionais assinaram e registro de tempo).",
+    "group": "NGS2.02 - Assinatura Digital",
+    "page": 93
+  },
+  {
+    "id": "NGS2.03.01",
+    "title": "Validação da assinatura digital",
+    "description": "a) O S-RES deverá realizar a validação da assinatura minimamente nas seguintes situações:\n• Antes da inclusão do objeto digital contendo a assinatura digital no RES;\n• Imediatamente após a geração da assinatura digital do documento eletrônico;\n• Ao ser solicitada a impressão de documentos previamente assinados digitalmente;\n• Na importação de registro eletrônico assinado digitalmente: a assinatura deve ser validada antes de\niniciar sua inclusão no RES;\n• Na exportação de registro eletrônico assinado digitalmente: a assinatura deve ser validada antes de\niniciar sua exportação no RES;\n• Por vontade e ação do usuário, ao ter acesso a todo e qualquer documento assinado, durante\npesquisa ou consulta.\nb) A validação de um documento eletrônico assinado deve exibir o status (resultado) da validação da\nassinatura ao usuário e permitir sua revalidação a qualquer tempo (vide NGS2.02.11).\nc) Em caso de mais de uma assinatura no documento eletrônico (co-assinaturas), todas estas deverão\nser validadas.\nd) A validação de uma assinatura deve incluir:\n• A validação do carimbo de tempo, quando presente: verificação da assinatura do carimbo de tempo,\ndo certificado da autoridade de carimbo de tempo e dos certificados da cadeia de certificação, conforme\nrequisitos da ICP-Brasil e da RFC 3161;\n• A verificação do certificado do signatário e dos certificados da cadeia de certificação;\n• A verificação do estado de revogação do certificado do signatário e dos certificados da cadeia de\ncertificação, utilizando como referência temporal o instante presente no carimbo de tempo, e utilizando\nLCR (Lista de Certificados Revogados) [RFC 5280] ou Resposta OCSP (Online Certificate Status\nProtocol) [RFC 2560]. Caso o objeto de revogação (LCR ou resposta OCSP) não esteja presente, obtê-\nlo e incluí-lo na assinatura no momento da validação.\nNota: Na validação da assinatura de documentos/registros antigos do S-RES sem a presença de\ncarimbo de tempo, a referência temporal a ser utilizada para verificação de revogação é o instante\npresente no atributo “momento de assinatura” (signingTime).",
+    "group": "NGS2.03 - Validação da Assinatura Digital",
+    "page": 95
+  },
+  {
+    "id": "NGS2.03.02",
+    "title": "Referência temporal para verificação de",
+    "description": "No momento da validação de uma assinatura digital sem carimbo de tempo, a referência a ser utilizada\npara verificação de revogação do certificado digital deverá ser o instante presente no atributo “momento\nda assinatura” (signingTime ou equivalente).",
+    "group": "NGS2.03 - Validação da Assinatura Digital",
+    "page": 95
+  },
+  {
+    "id": "NGS2.03.04",
+    "title": "Resultado da validação da assinatura digital",
+    "description": "a) O S-RES deve, a qualquer tempo, prover meios para validação e exibição do estado de validade de\numa assinatura digital.\nb) O resultado da validação de uma assinatura digital deve retornar um dos seguintes estados:\n• Válida: assinatura válida;\n• Inválida: assinatura inválida;\n• Indeterminada: quando não é possível determinar se a assinatura está válida ou inválida, geralmente\ndevido à falta de objetos críticos (ex: certificado, objeto de revogação, carimbo de tempo, certificado da\ncadeia, atributos obrigatórios, etc).\nc) Exceto para o estado válido, a causa deverá ser indicada.\nd) Na impressão de um documento assinado, deverá constar o estado da assinatura (resultado da\nvalidação).",
+    "group": "NGS2.03 - Validação da Assinatura Digital",
+    "page": 96
+  },
+  {
+    "id": "NGS2.06.01",
+    "title": "Validação da assinatura de documentos importados",
+    "description": "Condição: S-RES ser capaz de importar registros externos assinados digitalmente.\nNo momento da importação de um registro externo assinado digitalmente, o S-RES deve validar as\nassinatura(s) digital(is):\n• Em caso de impossibilidade de validação, o S-RES deverá gerar uma pendência para validação do\nregistro.\n• Caso o resultado aponte que a assinatura digital é “inválida” ou “indeterminada”, o S-RES deverá\nregistrar este resultado, informando ao usuário em consultas futuras.\n• O S-RES deve ser capaz de validar assinaturas geradas por certificados digitais emitidos por qualquer\nAC da cadeia ICP-Brasil.",
+    "group": "NGS2.06 - Importação, Exportação e Impressão",
+    "page": 98
+  },
+  {
+    "id": "NGS2.06.03",
+    "title": "Exportação de registros assinados digitalmente",
+    "description": "O S-RES deve ter a possibilidade de exportar os registros eletrônicos assinados, de forma que seja\npossível efetuar a validação da assinatura digital externamente ao S-RES (por exemplo, utilizando o\nverificador do ITI).",
+    "group": "NGS2.06 - Importação, Exportação e Impressão",
+    "page": 99
+  },
+  {
+    "id": "NGS2.06.05",
+    "title": "Impressão de registros assinados digitalmente",
+    "description": "O S-RES deve permitir a impressão de registros assinados digitalmente utilizando ao menos uma das\nseguintes opções:\n• Mensagem de rodapé: impressa em cada registro assinado digitalmente; e/ou\n• Relatório de assinaturas: impresso para um conjunto de registros assinados digitalmente.",
+    "group": "NGS2.06 - Importação, Exportação e Impressão",
+    "page": 99
+  },
+  {
+    "id": "NGS2.06.06",
+    "title": "Impressão de mensagem de rodapé",
+    "description": "Condição: impressão de mensagem de rodapé.\na) Em caso de impressão de mensagem de rodapé (em cada registro assinado digitalmente), as\nassinaturas dos registros devem ser validadas no momento da impressão e deve ser adicionada a\nseguinte mensagem na parte inferior de cada página.\n“Documento assinado digitalmente de acordo com a ICP-Brasil, MP 2.200-2/2001, no sistema\ncertificado SBIS nº XXX-Y, por <nome do signatário>, às <HH:MM+-UTC de DIA/MÊS/ANO>. Estado da\nassinatura: <estado>”.\nb) Os dados variáveis (nome, data e hora) deverão ser extraídos da assinatura. As informações de hora\ne a data devem ser obtidas a partir do atributo signingTime, ou entrada no dicionário de assinatura,\nchamada de “M”.\nc) Caso haja mais de uma assinatura, os mesmos dados devem ser apresentados para os outros\nsignatários na sequência.\nNota 1: A exibição das figuras é opcional.\nNota 2: A “MP 2.200-2/2001” deverá ser substituída na mensagem caso tenham sido utilizadas\nlegislações mais recentes.",
+    "group": "NGS2.06 - Importação, Exportação e Impressão",
+    "page": 99
+  },
+  {
+    "id": "NGS2.06.07",
+    "title": "Impressão de relatório de assinaturas",
+    "description": "Condição: impressão de relatório de assinaturas.\na) Em caso de impressão de relatório de assinaturas (para um conjunto de registros assinados\ndigitalmente), todos os registros assinados devem ser validados no momento da geração do relatório e\nda impressão dos registros, e a seguinte mensagem deve ser impressa:\n“Os documentos a seguir foram assinados digitalmente de acordo com a ICP-Brasil, MP 2.200-2/2001,\nno sistema certificado SBIS nº XXX-Y. A lista abaixo indica o número do documento e seus signatários.”\nb) Em seguida, deverá vir a lista dos documentos assinados digitalmente, numerados e paginados\nsequencialmente, e para cada registro, indicar:\n• Seu número sequencial;\n• As páginas a que se referem;\n• Assinado por: <nome do signatário>, às <HH:MM+-UTC de DIA/MÊS/ANO>. Estado da assinatura:\n<estado>.\nc) Caso haja mais de uma assinatura, os mesmos dados devem ser apresentados para os outros\nsignatários na sequência.\nNota 1: A exibição das figuras é opcional.\nNota 2: A “MP 2.200-2/2001” deverá ser substituída na mensagem caso tenham sido utilizadas\nlegislações mais recentes.",
+    "group": "NGS2.06 - Importação, Exportação e Impressão",
+    "page": 100
+  },
+  {
+    "id": "NGS2.07.01",
+    "title": "Certificado digital para autenticação",
+    "description": "Condição: Utilizar certificado digital como método de autenticação.\nPara o processo de autenticação por meio do uso de certificado digital, o S-RES deve validar:\n• Instante atual dentro da vigência do certificado digital;\n• Confiança da cadeia de certificação;\n• Revogação;\n• Correspondência dos valores CPF do usuário e do certificado;\n• Emissão com propósito de autenticação, por meio do extensão Extended Key Usage, deve possuir ao\nmenos o valor Client Authentication (1.3.6.1.5.5.7.3.2).",
+    "group": "NGS2.07 - Autenticação de Usuário Utilizando Certificado Digital",
+    "page": 101
+  }
+]
