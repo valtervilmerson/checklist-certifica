@@ -25,7 +25,8 @@ function wireForm(form,handler){
     try{await handler(Object.fromEntries(new FormData(form)))}catch(err){error.textContent=err.message}finally{button.disabled=false}
   };
 }
-function modal(title,fields,submit,handler){
+function modal(title,fields,submit,handler,closeOnBackdrop=false){
+  dialog.setAttribute('closedby',closeOnBackdrop?'any':'closerequest');
   dialog.innerHTML=`<div class="bar"><h2>${esc(title)}</h2><button class="secondary" id="close" aria-label="Fechar">×</button></div><form class="form">${fields}<p role="alert" class="error"></p><button type="submit">${esc(submit)}</button></form>`;
   $('close').onclick=()=>dialog.close();
   wireForm(dialog.querySelector('form'),handler);
@@ -85,11 +86,15 @@ function dashboard(rows){
   const total=active.reduce((sum,v)=>sum+v.total,0);
   const reviewed=active.reduce((sum,v)=>sum+v.reviewed,0);
   const failed=active.reduce((sum,v)=>sum+v.failed,0);
-  main.innerHTML=`<section class="hero"><span class="kicker">Clínica / Ambulatório · Estágio 1</span><h1>Painel inicial</h1><p>Progresso das validações em que você participa.</p><button id="new">+ Nova validação</button></section>
+  main.innerHTML=`<section class="hero"><span class="kicker">Clínica / Ambulatório · Estágio 1</span><h1>Painel inicial</h1><p>${user.role==='admin'?'Acompanhe todas as validações em andamento.':'Progresso das validações em que você participa.'}</p><button id="new">+ Nova validação</button></section>
     <div class="grid">${metric(active.length,"Em andamento")}${metric(total?pct(reviewed,total)+"%":"—","Progresso das ativas")}${metric(total-reviewed,"Itens pendentes")}${metric(failed,"Itens não conformes")}</div>
     <section class="panel"><div class="bar"><h2>Validações em andamento</h2><a class="source" href="/referencia.pdf" target="_blank" rel="noopener">Caderno SBIS 5.2</a></div>
-    ${active.map(validationRow).join("")||'<p class="empty">Você ainda não participa de uma validação em andamento.</p>'}</section>
-    ${closed.length?`<details class="panel"><summary>Validações encerradas (${closed.length})</summary>${closed.map(validationRow).join("")}</details>`:""}`;
+    ${active.map(validationRow).join("")||'<p class="empty">Nenhuma validação em andamento para exibir.</p>'}</section>
+    ${closed.length?`<details class="panel"><summary>Validações encerradas (${closed.length})</summary>${closed.map(validationRow).join("")}</details>`:""}
+    <section class="panel"><h2>Relatório de não conformidades</h2>
+    ${rows.filter(v=>v.failures.length).map(v=>`<details class="failure-group" open><summary><strong>${esc(v.title)}</strong> · ${v.ended?'Encerrada':'Em andamento'} · ${v.failures.length} não conforme(s)</summary>
+      ${v.failures.map(i=>`<article><span class="code">${esc(i.code)}</span><h3>${esc(catalog.get(i.code)?.title||i.code)}</h3>
+      <strong>Observações e evidências</strong><p>${esc(i.note||'Nenhuma observação ou evidência registrada.')}</p></article>`).join('')}</details>`).join('')||'<p>Nenhum requisito marcado como não conforme nas suas validações.</p>'}</section>`;
   $('new').onclick=()=>modal('Nova validação','<label>Nome da validação<input name="title" required maxlength="120" placeholder="Ex.: Sistema clínico · versão 2.1"></label><p>O checklist inclui os 137 requisitos do estágio 1 de ECF, NGS1 e NGS2.</p>','Iniciar validação',async data=>{
     const v=await api('validations',{title:data.title});dialog.close();location.hash=v.id;
   });
@@ -123,29 +128,107 @@ function drawItems(){
   $('items').innerHTML=list.map(i=>`<article class="row"><div><span class="code">${i.code}</span><button class="textbtn item-title" data-code="${i.code}">${esc(catalog.get(i.code).title)}</button>${i.author?'<small>'+esc(i.author)+' · '+date(i.updated)+'</small>':''}</div><button class="step-button ${i.steps?'ready':'missing'}" data-steps="${i.code}" aria-label="${i.steps?'Ver passos':'Sem passos'} · ${i.code}" aria-haspopup="dialog"><span aria-hidden="true">☷</span> ${i.steps?'Ver passos':'Sem passos'}</button><span class="status ${i.status}">${labels[i.status]}</span></article>`).join('')||'<p class="empty">Nenhum requisito corresponde ao filtro.</p>';
   $('items').onclick=e=>{const steps=e.target.closest('[data-steps]');if(steps){openSteps(current.items.find(i=>i.code===steps.dataset.steps));return}const code=e.target.closest('[data-code]')?.dataset.code;if(code)openItem(current.items.find(i=>i.code===code))};
 }
+const markdown=window.markdownit({html:false,breaks:true});
+function renderSteps(value){
+  return markdown.render(value||'Sem passos cadastrados.');
+}
+function attachMarkdownEditor(input){
+  const toolbar=document.createElement('div');
+  toolbar.className='markdown-tools';
+  toolbar.setAttribute('role','group');
+  toolbar.setAttribute('aria-label','Formatação Markdown');
+  const preview=document.createElement('div');
+  preview.className='description markdown';
+  const caption=document.createElement('strong');
+  caption.textContent='Prévia';
+  input.closest('label').before(toolbar);
+  input.closest('label').after(caption,preview);
+  const refresh=()=>{preview.innerHTML=markdown.render(input.value)||'A prévia dos passos aparecerá aqui.'};
+  input.addEventListener('input',refresh);
+  for(const [label,prefix,suffix,example] of [
+    ['Título','## ','','Etapa'],['Negrito','**','**','texto'],['Lista','- ','','item'],['Numerar','1. ','','passo'],['Código','`','`','campo']
+  ]){
+    const button=document.createElement('button');
+    button.type='button';button.className='secondary';button.textContent=label;
+    button.onclick=()=>{
+      const start=input.selectionStart,end=input.selectionEnd;
+      const selected=input.value.slice(start,end)||example;
+      const block=prefix.endsWith(' ');
+      const newline=block&&start>0&&input.value[start-1]!=='\n'?'\n':'';
+      const text=newline+prefix+(block?selected.split('\n').join('\n'+prefix):selected)+suffix;
+      if(input.value.length-end+start+text.length>input.maxLength)return;
+      input.setRangeText(text,start,end,'end');
+      input.focus();refresh();
+    };
+    toolbar.append(button);
+  }
+  refresh();
+  return refresh;
+}
 function openSteps(item){
-  const v=current;
+  const v=current,readOnly=Boolean(v.ended||v.read_only);
   const fields=`<div><span class="code">${esc(item.code)}</span><h3>${esc(catalog.get(item.code).title)}</h3>
     <p class="muted">Estes passos são compartilhados em todas as validações deste requisito.</p></div>
-    <label>Passos de validação<textarea class="steps-editor" name="steps" maxlength="8000"
-      placeholder="${v.ended?'Sem passos cadastrados.':'Descreva onde acessar o requisito no sistema, o que fazer e como verificar o resultado.'}"
-      ${v.ended?'readonly':''}>${esc(item.steps)}</textarea></label>`;
-  modal('Passos de validação',fields,v.ended?'Fechar':'Salvar passos',async data=>{
-    if(!v.ended){
+    <label>Passos de validação em Markdown<textarea class="steps-editor" name="steps" maxlength="8000"
+      placeholder="${readOnly?'Sem passos cadastrados.':'Descreva onde acessar o requisito no sistema, o que fazer e como verificar o resultado.'}"
+      ${readOnly?'readonly':''}>${esc(item.steps)}</textarea></label>`;
+  modal('Passos de validação',fields,readOnly?'Fechar':'Salvar passos',async data=>{
+    if(!readOnly){
       await api('validations/'+v.id+'/steps',{code:item.code,steps:data.steps,version:item.steps_version});
       notify('Passos de validação salvos.');
     }
     dialog.close();
   });
+  const input=dialog.querySelector('[name=steps]');
+  if(readOnly){
+    input.closest('label').outerHTML=`<div class="description markdown">${renderSteps(item.steps)}</div>`;
+  }else attachMarkdownEditor(input);
   dialog.onclose=()=>{dialog.onclose=null;if(location.hash.slice(1)===v.id)route()};
 }
 function openItem(item){
-  const v=current,r=catalog.get(item.code);
-  const fields=`<div><span class="code">${esc(r.group)}</span><h3>${esc(r.title)}</h3><a class="source" href="/referencia.pdf#page=${r.page}" target="_blank" rel="noopener">Fonte · página ${r.page}</a></div><div class="description">${esc(r.description)}</div><label>Situação<select name="status" ${v.ended?'disabled':''}>${options(labels,item.status)}</select></label><label>Observações e evidências<textarea name="note" maxlength="4000" ${v.ended?'readonly':''}>${esc(item.note)}</textarea></label>`;
-  modal(item.code,fields,v.ended?'Fechar':'Salvar revisão',async data=>{
-    if(!v.ended)await api('validations/'+v.id+'/item',{...data,code:item.code,version:item.version});
+  const v=current,r=catalog.get(item.code),readOnly=Boolean(v.ended||v.read_only);
+  const steps=readOnly&&!item.steps?'':`<aside><h3>Passos de validação</h3>
+    <div class="description markdown" id="steps-preview">${renderSteps(item.steps)}</div>
+    ${readOnly?'':`<button type="button" class="secondary" id="edit-steps">${item.steps?'Editar passos':'Cadastrar passos'}</button>
+    <div id="steps-inline" hidden>
+      <label>Passos compartilhados em Markdown<textarea maxlength="8000" class="steps-editor" id="steps-text"></textarea></label>
+      <p role="alert" id="steps-feedback"></p>
+      <button type="button" id="save-steps">Salvar passos</button>
+      <button type="button" class="secondary" id="cancel-steps">Cancelar</button>
+    </div>`}</aside>`;
+  const fields=`<div><span class="code">${esc(r.group)}</span><h3>${esc(r.title)}</h3><a class="source" href="/referencia.pdf#page=${r.page}" target="_blank" rel="noopener">Fonte · página ${r.page}</a></div><div class="item-reference"><section><h3>Requisito</h3><div class="description">${esc(r.description)}</div></section>${steps}</div><label>Situação<select name="status" ${readOnly?'disabled':''}>${options(labels,item.status)}</select></label><label>Observações e evidências<textarea name="note" maxlength="4000" ${readOnly?'readonly':''}>${esc(item.note)}</textarea></label>`;
+  modal(item.code,fields,readOnly?'Fechar':'Salvar revisão',async data=>{
+    if(!readOnly)await api('validations/'+v.id+'/item',{...data,code:item.code,version:item.version});
     dialog.close();await route();
-  });
+  },true);
+  if(!readOnly){
+    const edit=$('edit-steps'),preview=$('steps-preview'),panel=$('steps-inline');
+    const input=$('steps-text'),save=$('save-steps'),cancel=$('cancel-steps'),feedback=$('steps-feedback');
+    const refreshPreview=attachMarkdownEditor(input);
+    function toggleEditor(open){
+      panel.hidden=!open;
+      edit.hidden=preview.hidden=open;
+      feedback.textContent='';
+      if(open){input.value=item.steps||'';refreshPreview();input.focus()}else{edit.focus()}
+    }
+    edit.onclick=()=>toggleEditor(true);
+    cancel.onclick=()=>toggleEditor(false);
+    save.onclick=async()=>{
+      const steps=input.value.trim();
+      save.disabled=cancel.disabled=input.disabled=true;
+      try{
+        await api('validations/'+v.id+'/steps',{code:item.code,steps,version:item.steps_version});
+        item.steps=steps;
+        item.steps_version++;
+        preview.innerHTML=renderSteps(steps);
+        edit.textContent=steps?'Editar passos':'Cadastrar passos';
+        toggleEditor(false);
+        if(current===v)drawItems();
+        notify('Passos de validação salvos.');
+      }catch(err){feedback.textContent=err.message}
+      finally{save.disabled=cancel.disabled=input.disabled=false}
+    };
+  }
   dialog.onclose=()=>{dialog.onclose=null;if(location.hash.slice(1)===v.id)route()};
 }
 async function route(){

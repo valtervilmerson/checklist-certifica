@@ -111,10 +111,14 @@ export function createApp(db,secure=false){
     const r=await db.query(`SELECT v.*,u.name AS author,count(*)::int AS total,
       count(*) FILTER(WHERE c.status<>'pending')::int AS reviewed,
       count(*) FILTER(WHERE c.status='fail')::int AS failed,
+      coalesce(jsonb_agg(jsonb_build_object('code',c.code,'note',c.note) ORDER BY c.code)
+        FILTER(WHERE c.status='fail'),'[]'::jsonb) AS failures,
       max(c.updated) AS last_review,
       (SELECT count(*)::int FROM members team WHERE team.validation_id=v.id) AS team_size
-      FROM validations v JOIN members m ON m.validation_id=v.id JOIN users_sbis u ON u.id=v.owner
-      JOIN checks c ON c.validation_id=v.id WHERE m.user_id=$1 GROUP BY v.id,u.name ORDER BY v.started DESC`,[req.user.id]);
+      FROM validations v JOIN users_sbis u ON u.id=v.owner JOIN checks c ON c.validation_id=v.id
+      WHERE ($2::boolean AND v.ended IS NULL) OR EXISTS
+        (SELECT 1 FROM members m WHERE m.validation_id=v.id AND m.user_id=$1)
+      GROUP BY v.id,u.name ORDER BY v.started DESC`,[req.user.id,req.user.role==='admin']);
     res.json(r.rows);
   });
   app.post('/api/validations',async(req,res)=>{
@@ -129,7 +133,10 @@ export function createApp(db,secure=false){
   });
   app.use('/api/validations/:id',async(req,res,next)=>{
     if(!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(req.params.id)) throw fail(404,'Validação indisponível.');
-    const r=await db.query('SELECT v.* FROM validations v JOIN members m ON m.validation_id=v.id WHERE v.id=$1 AND m.user_id=$2',[req.params.id,req.user.id]);
+    const adminView=req.method==='GET'&&req.user.role==='admin';
+    const r=await db.query(`SELECT v.*,m.user_id IS NULL AS read_only FROM validations v
+      LEFT JOIN members m ON m.validation_id=v.id AND m.user_id=$2
+      WHERE v.id=$1 AND (m.user_id IS NOT NULL OR ($3::boolean AND v.ended IS NULL))`,[req.params.id,req.user.id,adminView]);
     if(!r.rows[0]) throw fail(404,'Validação indisponível.');
     req.validation=r.rows[0];next();
   });
@@ -180,6 +187,7 @@ export function createApp(db,secure=false){
     res.json({ok:true});
   });
   app.get('/referencia.pdf',(req,res)=>res.sendFile(path.join(root,'Requisitos_Certificacao_SBIS_PEP_ClinicaAmbulatorio_V5.2.pdf')));
+  app.get('/markdown-it.js',(req,res)=>res.sendFile(path.join(root,'node_modules/markdown-it/dist/markdown-it.min.js')));
   app.use(express.static(path.join(root,'public')));
   app.use((err,req,res,next)=>{
     const status=err.status||500;

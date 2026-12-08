@@ -67,6 +67,11 @@ test('validações paralelas, permissões, colaboração e encerramento',async t
   const resetPath='/api/admin/users/'+bobId+'/reset';
   await bob.post(resetPath).send({}).expect(403);
   await pg.query("UPDATE users_sbis SET role='admin' WHERE email='alice@example.test'");
+  const overview=(await alice.get('/api/validations').expect(200)).body;
+  assert.deepEqual(overview.filter(v=>!v.ended).map(v=>v.id).sort(),[second,third].sort());
+  assert.equal(overview.find(v=>v.id===first).total,137);
+  assert.equal((await alice.get(other).expect(200)).body.read_only,true);
+  await alice.post(other+'/item').send(edit).expect(404);
   await alice.get('/api/admin/users').expect(200);
   const {body:{code}}=await alice.post(resetPath).send({}).expect(200);
   await bob.get('/api/me').expect(401);
