@@ -23,6 +23,7 @@ function address(value){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw fail(400,'E-mail inválido.');
   return email;
 }
+const issueQuery='SELECT i.*,u.name AS author FROM validation_issues i JOIN users_sbis u ON u.id=i.author_id';
 export function createApp(db,secure=false){
   const app=express();
   app.disable('x-powered-by');
@@ -108,10 +109,11 @@ export function createApp(db,secure=false){
   app.post('/api/logout',async(req,res)=>{await db.query('DELETE FROM sessions_sbis WHERE token=$1',[req.token]);res.clearCookie('certifica',cookie).json({ok:true})});
   app.get('/api/catalog',(req,res)=>res.json(catalog));
   app.get('/api/validations',async(req,res)=>{
-    const r=await db.query(`SELECT v.*,u.name AS author,count(*)::int AS total,
-      count(*) FILTER(WHERE c.status<>'pending')::int AS reviewed,
+    const r=await db.query(`SELECT v.*,EXISTS(SELECT 1 FROM members m WHERE m.validation_id=v.id AND m.user_id=$1) AS is_member,u.name AS author,count(*)::int AS total,
+      count(*) FILTER(WHERE c.status NOT IN ('pending','retest'))::int AS reviewed,
+      count(*) FILTER(WHERE c.status='retest')::int AS retests,
       count(*) FILTER(WHERE c.status='fail')::int AS failed,
-      coalesce(jsonb_agg(jsonb_build_object('code',c.code,'note',c.note) ORDER BY c.code)
+      coalesce(jsonb_agg(jsonb_build_object('code',c.code,'note',c.note,'version',c.version) ORDER BY c.code)
         FILTER(WHERE c.status='fail'),'[]'::jsonb) AS failures,
       max(c.updated) AS last_review,
       (SELECT count(*)::int FROM members team WHERE team.validation_id=v.id) AS team_size
@@ -119,7 +121,10 @@ export function createApp(db,secure=false){
       WHERE ($2::boolean AND v.ended IS NULL) OR EXISTS
         (SELECT 1 FROM members m WHERE m.validation_id=v.id AND m.user_id=$1)
       GROUP BY v.id,u.name ORDER BY v.started DESC`,[req.user.id,req.user.role==='admin']);
-    res.json(r.rows);
+    const groups=new Map(r.rows.map(v=>[v.id,[]]));
+    const issues=await db.query(issueQuery+' WHERE i.validation_id=ANY($1::uuid[]) ORDER BY i.id DESC',[r.rows.map(v=>v.id)]);
+    for(const issue of issues.rows) groups.get(issue.validation_id).push(issue);
+    res.json(r.rows.map(v=>({...v,issues:groups.get(v.id)})));
   });
   app.post('/api/validations',async(req,res)=>{
     const title=field(req.body?.title,120,'o nome da validação');
@@ -133,7 +138,7 @@ export function createApp(db,secure=false){
   });
   app.use('/api/validations/:id',async(req,res,next)=>{
     if(!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(req.params.id)) throw fail(404,'Validação indisponível.');
-    const adminView=req.method==='GET'&&req.user.role==='admin';
+    const adminView=req.user.role==='admin'&&(req.method==='GET'||(req.method==='POST'&&req.path==='/adjust'));
     const r=await db.query(`SELECT v.*,m.user_id IS NULL AS read_only FROM validations v
       LEFT JOIN members m ON m.validation_id=v.id AND m.user_id=$2
       WHERE v.id=$1 AND (m.user_id IS NOT NULL OR ($3::boolean AND v.ended IS NULL))`,[req.params.id,req.user.id,adminView]);
@@ -147,14 +152,35 @@ export function createApp(db,secure=false){
       LEFT JOIN users_sbis u ON u.id=c.editor LEFT JOIN requirement_steps s ON s.code=c.code
       WHERE validation_id=$1 ORDER BY c.code`,[id]);
     const members=await db.query('SELECT u.id,u.name FROM users_sbis u JOIN members m ON m.user_id=u.id WHERE validation_id=$1 ORDER BY u.name',[id]);
-    res.json({...req.validation,items:items.rows,members:members.rows});
+    const issues=await db.query(issueQuery+' WHERE i.validation_id=$1 ORDER BY i.id DESC',[id]);
+    res.json({...req.validation,issues:issues.rows,items:items.rows,members:members.rows});
   });
   app.post('/api/validations/:id/:action',async(req,res)=>{
     const {id,owner}=req.validation;
     await db.transaction(async q=>{
       const {rows:[v]}=await q('SELECT ended FROM validations WHERE id=$1 FOR UPDATE',[id]);
+      if(req.params.action==='forward'){
+        const {issueId,ticket}=req.body||{};
+        if(!Number.isSafeInteger(issueId)) throw fail(400,'Relato inválido.');
+        const r=await q('UPDATE validation_issues SET ticket=$1 WHERE validation_id=$2 AND id=$3 AND ticket IS NULL RETURNING id',[field(ticket,240,'a referência do chamado'),id,issueId]);
+        if(!r.rows.length) throw fail(409,'Relato indisponível para encaminhamento. Atualize a página.');
+        return;
+      }
       if(v.ended) throw fail(409,'Esta validação foi encerrada.');
-      if(req.params.action==='item'){
+      if(req.params.action==='adjust'){
+        if(req.user.role!=='admin') throw fail(403,'Apenas administradores podem sinalizar ajustes.');
+        const {code,version}=req.body||{};
+        if(typeof code!=='string'||!Number.isInteger(version)) throw fail(400,'Requisito inválido.');
+        const r=await q("UPDATE checks SET status='retest',editor=$1,updated=now(),version=version+1 WHERE validation_id=$2 AND code=$3 AND status='fail' AND version=$4 RETURNING code",[req.user.id,id,code,version]);
+        if(!r.rows.length) throw fail(409,'A revisão mudou. Atualize o relatório.');
+      }else if(req.params.action==='issue'){
+        const input=req.body||{};
+        const optional=(key,max)=>input[key]==null||input[key]===''?'':field(input[key],max,key);
+        const evidence=optional('evidence',2000);
+        if(evidence&&!/^https?:\/\//i.test(evidence)) throw fail(400,'Informe um link HTTP ou HTTPS.');
+        await q(`INSERT INTO validation_issues(validation_id,author_id,title,description,module,steps,expected,evidence)
+          VALUES($1,$2,$3,$4,$5,$6,$7,$8)`,[id,req.user.id,field(input.title,160,'o título'),field(input.description,4000,'a descrição'),optional('module',160),optional('steps',4000),optional('expected',4000),evidence]);
+      }else if(req.params.action==='item'){
         const {code,status,note,version}=req.body||{};
         if(!['pending','pass','fail','na'].includes(status)||typeof note!=='string'||note.length>4000||!Number.isInteger(version)) throw fail(400,'Resposta inválida.');
         if(status==='na'&&!note.trim()) throw fail(400,'Descreva o motivo da inaplicabilidade.');
@@ -178,7 +204,7 @@ export function createApp(db,secure=false){
           if(!u.rows.length) throw fail(404,'Peça à pessoa para criar uma conta com esse e-mail.');
           await q('INSERT INTO members VALUES($1,$2) ON CONFLICT DO NOTHING',[id,u.rows[0].id]);
         }else if(req.params.action==='finish'){
-          const pending=await q("SELECT 1 FROM checks WHERE validation_id=$1 AND status='pending' LIMIT 1",[id]);
+          const pending=await q("SELECT 1 FROM checks WHERE validation_id=$1 AND status IN ('pending','retest') LIMIT 1",[id]);
           if(pending.rows.length) throw fail(409,'Revise os itens pendentes antes de encerrar.');
           await q('UPDATE validations SET ended=now() WHERE id=$1',[id]);
         }else throw fail(404,'Ação indisponível.');
