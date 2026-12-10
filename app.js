@@ -118,7 +118,7 @@ export function createApp(db,secure=false){
       max(c.updated) AS last_review,
       (SELECT count(*)::int FROM members team WHERE team.validation_id=v.id) AS team_size
       FROM validations v JOIN users_sbis u ON u.id=v.owner JOIN checks c ON c.validation_id=v.id
-      WHERE ($2::boolean AND v.ended IS NULL) OR EXISTS
+      WHERE $2::boolean OR EXISTS
         (SELECT 1 FROM members m WHERE m.validation_id=v.id AND m.user_id=$1)
       GROUP BY v.id,u.name ORDER BY v.started DESC`,[req.user.id,req.user.role==='admin']);
     const groups=new Map(r.rows.map(v=>[v.id,[]]));
@@ -138,10 +138,10 @@ export function createApp(db,secure=false){
   });
   app.use('/api/validations/:id',async(req,res,next)=>{
     if(!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(req.params.id)) throw fail(404,'Validação indisponível.');
-    const adminView=req.user.role==='admin'&&(req.method==='GET'||(req.method==='POST'&&req.path==='/adjust'));
+    const adminView=req.user.role==='admin'&&(req.method==='GET'||(req.method==='POST'&&['/adjust','/rename','/share','/remove-member','/delete'].includes(req.path)));
     const r=await db.query(`SELECT v.*,m.user_id IS NULL AS read_only FROM validations v
       LEFT JOIN members m ON m.validation_id=v.id AND m.user_id=$2
-      WHERE v.id=$1 AND (m.user_id IS NOT NULL OR ($3::boolean AND v.ended IS NULL))`,[req.params.id,req.user.id,adminView]);
+      WHERE v.id=$1 AND (m.user_id IS NOT NULL OR $3::boolean)`,[req.params.id,req.user.id,adminView]);
     if(!r.rows[0]) throw fail(404,'Validação indisponível.');
     req.validation=r.rows[0];next();
   });
@@ -151,7 +151,7 @@ export function createApp(db,secure=false){
       coalesce(s.version,0) AS steps_version FROM checks c
       LEFT JOIN users_sbis u ON u.id=c.editor LEFT JOIN requirement_steps s ON s.code=c.code
       WHERE validation_id=$1 ORDER BY c.code`,[id]);
-    const members=await db.query('SELECT u.id,u.name FROM users_sbis u JOIN members m ON m.user_id=u.id WHERE validation_id=$1 ORDER BY u.name',[id]);
+    const members=await db.query('SELECT u.id,u.name,CASE WHEN $2::boolean THEN u.email END AS email FROM users_sbis u JOIN members m ON m.user_id=u.id WHERE validation_id=$1 ORDER BY u.name,u.id',[id,req.user.role==='admin']);
     const issues=await db.query(issueQuery+' WHERE i.validation_id=$1 ORDER BY i.id DESC',[id]);
     res.json({...req.validation,issues:issues.rows,items:items.rows,members:members.rows});
   });
@@ -159,6 +159,40 @@ export function createApp(db,secure=false){
     const {id,owner}=req.validation;
     await db.transaction(async q=>{
       const {rows:[v]}=await q('SELECT ended FROM validations WHERE id=$1 FOR UPDATE',[id]);
+      if(!v) throw fail(404,'Validação indisponível.');
+      const action=req.params.action;
+      const admin=req.user.role==='admin';
+      if(action==='delete'){
+        if(!admin) throw fail(403,'Acesso exclusivo do administrador.');
+        await q('DELETE FROM validation_issues WHERE validation_id=$1',[id]);
+        await q('DELETE FROM checks WHERE validation_id=$1',[id]);
+        await q('DELETE FROM members WHERE validation_id=$1',[id]);
+        await q('DELETE FROM validations WHERE id=$1',[id]);
+        return;
+      }
+      if(action==='rename'||action==='remove-member'){
+        if(!admin) throw fail(403,'Acesso exclusivo do administrador.');
+        if(action==='rename'){
+          await q('UPDATE validations SET title=$1 WHERE id=$2',[field(req.body?.title,120,'o título da validação'),id]);
+        }else{
+          const memberId=field(req.body?.memberId,36,'o participante').toLowerCase();
+          if(memberId===owner) throw fail(409,'O responsável deve permanecer na equipe.');
+          await q('DELETE FROM members WHERE validation_id=$1 AND user_id::text=$2',[id,memberId]);
+        }
+        return;
+      }
+      if(action==='share'){
+        if(!admin&&owner!==req.user.id) throw fail(403,'Apenas o responsável ou um administrador pode adicionar participantes.');
+        if(v.ended&&!admin) throw fail(409,'Esta validação foi encerrada.');
+        const u=await q('SELECT id FROM users_sbis WHERE email=$1',[address(req.body?.email)]);
+        if(!u.rows.length) throw fail(404,'Peça à pessoa para criar uma conta com esse e-mail.');
+        await q('INSERT INTO members VALUES($1,$2) ON CONFLICT DO NOTHING',[id,u.rows[0].id]);
+        return;
+      }
+      if(!(admin&&action==='adjust')){
+        const member=await q('SELECT 1 FROM members WHERE validation_id=$1 AND user_id=$2',[id,req.user.id]);
+        if(!member.rows.length) throw fail(404,'Validação indisponível.');
+      }
       if(req.params.action==='forward'){
         const {issueId,ticket}=req.body||{};
         if(!Number.isSafeInteger(issueId)) throw fail(400,'Relato inválido.');
@@ -199,11 +233,7 @@ export function createApp(db,secure=false){
         if(!saved.rows.length) throw fail(409,'Outra pessoa atualizou estes passos. Feche e reabra para consultar a versão atual.');
       }else{
         if(owner!==req.user.id) throw fail(403,'Apenas quem criou a validação pode fazer isso.');
-        if(req.params.action==='share'){
-          const u=await q('SELECT id FROM users_sbis WHERE email=$1',[address(req.body?.email)]);
-          if(!u.rows.length) throw fail(404,'Peça à pessoa para criar uma conta com esse e-mail.');
-          await q('INSERT INTO members VALUES($1,$2) ON CONFLICT DO NOTHING',[id,u.rows[0].id]);
-        }else if(req.params.action==='finish'){
+        if(req.params.action==='finish'){
           const pending=await q("SELECT 1 FROM checks WHERE validation_id=$1 AND status IN ('pending','retest') LIMIT 1",[id]);
           if(pending.rows.length) throw fail(409,'Revise os itens pendentes antes de encerrar.');
           await q('UPDATE validations SET ended=now() WHERE id=$1',[id]);
