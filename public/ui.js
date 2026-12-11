@@ -2,6 +2,7 @@ const $=id=>document.getElementById(id);
 const main=$('main'), dialog=$('dialog');
 const labels={pending:'Pendente',pass:'Conforme',fail:'Não conforme',na:'Não aplicável'};
 const situations={...labels,retest:'Retestar'};
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=value=>new Date(value).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
 const pct=(n,total)=>total?Math.round(n*100/total):0;
@@ -10,6 +11,7 @@ const metric=(n,label)=>`<div class="metric"><span class="muted">${label}</span>
 const progress=(n,t)=>`<div class="progress"><small>${n} de ${t} revisados</small><div class="rail"><i style="width:${pct(n,t)}%"></i></div></div>`;
 let user, catalog, current, routeVersion=0, register=false;
 let filter={text:'',group:'',status:'',steps:''};
+const correctionFilter={text:'',validation:'',type:'',status:''};
 async function api(path,body){
   const r=await fetch('/api/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const data=await r.json();
@@ -93,45 +95,120 @@ function dashboard(rows){
     <section class="panel"><div class="bar"><h2>Validações em andamento</h2><a class="source" href="/referencia.pdf" target="_blank" rel="noopener">Caderno SBIS 5.2</a></div>
     ${active.map(validationRow).join("")||'<p class="empty">Nenhuma validação em andamento para exibir.</p>'}</section>
     ${closed.length?`<details class="panel"><summary>Validações encerradas (${closed.length})</summary>${closed.map(validationRow).join("")}</details>`:""}
-    <section class="panel"><h2>Problemas para correção</h2>
-    ${rows.filter(v=>v.failures.length||v.issues.length).map(v=>`<details class="failure-group" open><summary><strong>${esc(v.title)}</strong> · ${v.ended?'Encerrada':'Em andamento'}</summary>${v.failures.length?'<h3>Não conformidades SBIS</h3>':''}
-      ${v.failures.map(i=>`<article><span class="code">${esc(i.code)}</span><h3>${esc(catalog.get(i.code)?.title||i.code)}</h3>
-      <strong>Observações e evidências</strong><p>${esc(i.note||'Nenhuma observação ou evidência registrada.')}</p>${user.role==='admin'&&!v.ended?`<button class="secondary" data-adjust="${esc(i.code)}" data-validation="${v.id}" data-version="${i.version}">Sinalizar ajuste</button>`:''}</article>`).join('')}${v.issues.length?'<h3>Erros avulsos</h3>'+issueList(v):''}</details>`).join('')||'<p>Nenhum problema registrado nas suas validações.</p>'}</section>`;
-  bindIssues(rows);
-  for(const button of main.querySelectorAll('[data-adjust]')) button.onclick=()=>{
-    const {adjust,validation,version}=button.dataset;
-    modal('Sinalizar ajuste',`<p>O requisito <strong>${esc(adjust)}</strong> ficará disponível para reteste pela equipe.</p>`,'Marcar para reteste',async()=>{
-      await api('validations/'+validation+'/adjust',{code:adjust,version:Number(version)});
-      dialog.close();await route();notify('Requisito marcado para reteste.');
-    });
-  };
+    ${correctionBoard(rows)}`;
   $('new').onclick=()=>modal('Nova validação','<label>Nome da validação<input name="title" required maxlength="120" placeholder="Ex.: Sistema clínico · versão 2.1"></label><p>O checklist inclui os 137 requisitos do estágio 1 de ECF, NGS1 e NGS2.</p>','Iniciar validação',async data=>{
     const v=await api('validations',{title:data.title});dialog.close();location.hash=v.id;
   });
+  bindCorrectionBoard(rows);
+}
+const correctionTypes={requirement:'Não conformidade SBIS',issue:'Erro avulso'};
+function correctionBoard(rows){
+  if(!rows.some(v=>v.id===correctionFilter.validation)) correctionFilter.validation='';
+  return `<section class="panel" aria-labelledby="correction-heading"><div class="bar correction-heading">
+    <h2 id="correction-heading">Problemas para correção</h2><small id="correction-count" aria-live="polite"></small></div>
+    <div class="filters" id="correction-filters">
+      <label>Buscar<input name="text" type="search" placeholder="Título, código ou validação" value="${esc(correctionFilter.text)}"></label>
+      <label>Situação<select name="status">${options({'':'Todas as situações',pending:'Pendentes',retest:'Para retestar',resolved:'Resolvidos e corrigidos'},correctionFilter.status)}</select></label>
+      <label>Tipo<select name="type">${options({'':'Todos os tipos',...correctionTypes},correctionFilter.type)}</select></label>
+      <label>Validação<select name="validation">${options({'':'Todas as validações',...Object.fromEntries(rows.map(v=>[v.id,v.title]))},correctionFilter.validation)}</select></label>
+    </div><div id="correction-list" class="correction-grid"></div></section>`;
+}
+function bindCorrectionBoard(rows){
+  const admin=user.role==='admin';
+  const cards=rows.flatMap(v=>[
+    ...v.corrections.map(item=>({v,item,type:'requirement',title:catalog.get(item.code)?.title||item.code,
+      status:item.resolved?'resolved':item.status==='retest'?'retest':'pending'})),
+    ...v.issues.map(item=>({v,item,type:'issue',title:item.title,status:item.status==='corrected'?'resolved':'pending'}))
+  ]);
+  const list=$('correction-list');
+  function draw(){
+    const {text,validation,type,status}=correctionFilter;
+    const search=normalize(text.trim());
+    const visible=cards.map((card,index)=>({card,index})).filter(({card})=>
+      (!validation||card.v.id===validation)&&(!type||card.type===type)&&(!status||card.status===status)&&
+      normalize([card.title,card.v.title,card.item.code,card.type==='issue'?'#'+card.item.id:''].join(' ')).includes(search));
+    $('correction-count').textContent=visible.length===1?'1 problema':visible.length+' problemas';
+    list.innerHTML=visible.map(({card,index})=>correctionCard(card,index,admin)).join('')||
+      `<p class="empty">${cards.length?'Nenhum problema corresponde aos filtros.':'Nenhum problema registrado nas validações.'}</p>`;
+  }
+  $('correction-filters').oninput=e=>{
+    correctionFilter[e.target.name]=e.target.value;
+    draw();
+  };
+  list.onclick=e=>{
+    const button=e.target.closest('button[data-action]');
+    if(!button) return;
+    const {v,item}=cards[Number(button.closest('[data-card]').dataset.card)];
+    const action=button.dataset.action;
+    if(action==='report')openIssue(v,item);
+    else if(action==='issue-status')changeIssueStatus(v,item);
+    else changeCorrection(v,item,action);
+  };
+  draw();
+}
+function correctionCard({v,item,type,title,status},index,admin){
+  const issue=type==='issue';
+  const identifier=issue?'#'+item.id:item.code;
+  const badge=issue?issueStatus(item):`<span class="status ${status==='pending'?'correction-pending':status}">${{pending:'Pendente',retest:'Para retestar',resolved:'Resolvido'}[status]}</span>`;
+  return `<article class="correction-card" data-card="${index}">
+    <div class="correction-meta"><span class="code">${correctionTypes[type]} · ${esc(identifier)}</span>${badge}</div>
+    <h3>${esc(title)}</h3>
+    <small><a class="source" href="#${v.id}">${esc(v.title)}</a> · ${v.ended?'Encerrada':'Em andamento'}</small>
+    ${issue?`<p class="correction-description">${esc(item.description)}</p><small>${issueHandoff(item)}</small>`:
+      `<p class="correction-description">${esc(item.note||'Nenhuma observação ou evidência registrada.')}</p>`}
+    <div class="correction-actions">
+      ${issue?`<button type="button" class="secondary" data-action="report">Ver relato</button>${admin?issueStatusButton(item):''}`:
+        admin?`${!v.ended&&status==='pending'?'<button type="button" class="secondary" data-action="adjust">Sinalizar ajuste</button>':''}
+        <button type="button" class="${item.resolved?'secondary':''}" data-action="correction-status">${item.resolved?'Reabrir problema':'Marcar como resolvido'}</button>`:''}
+    </div></article>`;
+}
+function changeCorrection(v,item,action){
+  const {code,version,resolved}=item;
+  const adjust=action==='adjust';
+  const title=adjust?'Sinalizar ajuste':resolved?'Reabrir problema':'Marcar como resolvido';
+  const message=adjust?'Requisito marcado para reteste.':resolved?'Problema reaberto.':'Problema marcado como resolvido.';
+  const prompt=adjust?`O requisito <strong>${esc(code)}</strong> ficará disponível para reteste pela equipe.`:
+    resolved?`O problema de <strong>${esc(code)}</strong> voltará à fila de correção.`:
+      `O problema de <strong>${esc(code)}</strong> será marcado como resolvido na lista de correção. Situação atual no checklist · ${esc(situations[item.status])}.`;
+  modal(title,`<p>${prompt}</p>`,adjust?'Marcar para reteste':title,async()=>{
+    await api('validations/'+v.id+'/'+action,{code,version,...(adjust?{}:{resolved:!resolved})});
+    dialog.close();await route();notify(message);
+  });
 }
 const issueFields={title:'Título',description:'O que aconteceu?',module:'Tela ou módulo',steps:'Como reproduzir',expected:'Resultado esperado',evidence:'Link de evidência'};
+const issueStatus=i=>i.status==='corrected'?'<span class="status resolved">Corrigido</span>':'<span class="status correction-pending">Pendente</span>';
+const issueHandoff=i=>i.ticket?'Encaminhado · '+esc(i.ticket):'Aguardando encaminhamento';
+const issueStatusButton=i=>`<button type="button" class="${i.status==='corrected'?'secondary':''}" data-action="issue-status">${i.status==='corrected'?'Marcar como pendente':'Marcar como corrigido'}</button>`;
 function issueList(v){
-  return v.issues.map(i=>`<article class="row"><div><small>Erro #${i.id} · ${esc(i.author)} · ${date(i.created)}</small><button class="textbtn item-title" data-issue="${i.id}">${esc(i.title)}</button></div><span class="status">${i.ticket?'Encaminhado':'Aguardando encaminhamento'}</span></article>`).join('');
+  return v.issues.map(i=>`<article class="row" data-issue="${i.id}"><div><small>Erro #${i.id} · ${esc(i.author)} · ${date(i.created)}</small>
+    <button type="button" class="textbtn item-title" data-action="report">${esc(i.title)}</button><small>${issueHandoff(i)}</small></div>
+    ${issueStatus(i)}${user.role==='admin'?issueStatusButton(i):''}</article>`).join('');
 }
-function bindIssues(rows){
-  for(const button of main.querySelectorAll('[data-issue]')) button.onclick=()=>{
-    const id=Number(button.dataset.issue);
-    const v=rows.find(row=>row.issues.some(i=>i.id===id));
-    const i=v.issues.find(i=>i.id===id);
-    const canForward=!i.ticket&&(v.is_member??!v.read_only);
-    const fields=Object.entries(issueFields).filter(([key])=>i[key]);
-    const report=[v.title+' · Erro #'+id,...fields.map(([key,label])=>label+': '+i[key])].join('\n\n');
-    modal('Erro avulso #'+id,`<div class="description">${esc(report)}</div><small>${esc(i.author)} · ${date(i.created)}</small>
-      <button type="button" class="secondary" id="copy-report">Copiar relato</button>
-      ${canForward?'<label>Referência do chamado<input name="ticket" maxlength="240" required></label>':i.ticket?'<p>Encaminhado · '+esc(i.ticket)+'</p>':''}`,canForward?'Marcar como encaminhado':'Fechar',async data=>{
-      if(canForward)await api('validations/'+v.id+'/forward',{issueId:id,ticket:data.ticket});
-      dialog.close();if(canForward)await route();
-    });
-    $('copy-report').onclick=async()=>{
-      try{await navigator.clipboard.writeText(report);$('copy-report').textContent='Relato copiado'}
-      catch{dialog.querySelector('.error').textContent='Selecione o texto do relato e copie manualmente.'}
-    };
+function openIssue(v,i){
+  const canForward=!i.ticket&&(v.is_member??!v.read_only);
+  const fields=Object.entries(issueFields).filter(([key])=>i[key]);
+  const report=[v.title+' · Erro #'+i.id,...fields.map(([key,label])=>label+': '+i[key])].join('\n\n');
+  modal('Erro avulso #'+i.id,`<div class="description">${esc(report)}</div><div class="correction-meta">
+    <small>${esc(i.author)} · ${date(i.created)} · ${issueHandoff(i)}</small>${issueStatus(i)}</div>
+    <button type="button" class="secondary" id="copy-report">Copiar relato</button>
+    ${canForward?'<label>Referência do chamado<input name="ticket" maxlength="240" required></label>':''}`,canForward?'Marcar como encaminhado':'Fechar',async data=>{
+    if(canForward)await api('validations/'+v.id+'/forward',{issueId:i.id,ticket:data.ticket});
+    dialog.close();if(canForward)await route();
+  });
+  $('copy-report').onclick=async()=>{
+    try{await navigator.clipboard.writeText(report);$('copy-report').textContent='Relato copiado'}
+    catch{dialog.querySelector('.error').textContent='Selecione o texto do relato e copie manualmente.'}
   };
+}
+function changeIssueStatus(v,i){
+  const corrected=i.status==='corrected';
+  const status=corrected?'pending':'corrected';
+  const label=corrected?'pendente':'corrigido';
+  const title='Marcar como '+label;
+  modal(title,`<p>Marcar o erro <strong>${esc(i.title)}</strong> como ${label}?</p>`,title,async()=>{
+    await api('validations/'+v.id+'/issue-status',{issueId:i.id,status});
+    dialog.close();await route();notify('Erro avulso marcado como '+label+'.');
+  });
 }
 function createIssue(v){
   modal('Registrar erro avulso',`<label>Título<input name="title" required maxlength="160"></label>
@@ -144,6 +221,7 @@ function createIssue(v){
   });
 }
 function detail(v){
+  const issuesOpen=current?.id===v.id&&$('issue-list')?.open;
   current=v;
   const counts={pending:0,retest:0,pass:0,fail:0,na:0};
   for(const i of v.items) counts[i.status]++;
@@ -154,7 +232,14 @@ function detail(v){
   const minutes=Math.max(0,Math.floor(((v.ended?Date.parse(v.ended):Date.now())-Date.parse(v.started))/60000));
   const duration=minutes>=1440?Math.floor(minutes/1440)+' d '+Math.floor(minutes%1440/60)+' h':minutes>=60?Math.floor(minutes/60)+' h '+minutes%60+' min':minutes+' min';
   main.innerHTML=`<a class="back" href="#">‹ Minhas validações</a><section class="hero"><span class="kicker">Estágio 1 · ${v.ended?'Encerrada':'Em andamento'}</span><h1>${esc(v.title)}</h1>${admin?'<button id="rename" class="secondary">Alterar título</button> <button id="delete-validation" class="secondary">Excluir validação</button>':''}<p>Início em ${date(v.started)}${v.ended?' · Fim em '+date(v.ended):''} · Duração de ${duration}</p><strong>${pct(done,v.items.length)}% revisado</strong><p>${done} de ${v.items.length} requisitos · ${v.ngs2?'ECF, NGS1 e NGS2':'ECF e NGS1'}</p></section><div class="grid">${Object.entries(counts).map(([k,n])=>metric(n,situations[k])).join('')}</div><section class="panel"><div class="bar"><div><h2>Equipe</h2><span>${v.members.map(m=>esc(m.name)+(v.owner===m.id?' (responsável)':'')).join(' · ')}</span></div>${owner||admin?'<button class="secondary" id="share">Adicionar participante</button>':''}${admin&&removable.length?'<button class="secondary" id="remove-member">Remover participante</button>':''}</div></section><section class="panel"><div class="bar"><h2>Erros avulsos (${v.issues.length})</h2>${!v.ended&&!v.read_only?'<button id="new-issue">+ Registrar erro avulso</button>':''}</div><details id="issue-list"><summary>Ver relatos</summary>${issueList(v)||'<p>Nenhum erro avulso registrado.</p>'}</details></section><section class="panel"><div class="bar"><h2>Checklist</h2>${owner?'<button id="finish" class="secondary">Encerrar validação</button>':''}</div><div class="filters"><input id="search" aria-label="Buscar requisito" placeholder="Buscar código ou título" value="${esc(filter.text)}"><select id="group" aria-label="Conjunto de requisitos">${options({'':'Todos os conjuntos',ECF:'ECF',NGS1:'NGS1',...(v.ngs2?{NGS2:'NGS2'}:{})},filter.group)}</select><select id="status" aria-label="Filtrar situação">${options({'':'Todas as situações',...situations},filter.status)}</select><select id="steps-filter" aria-label="Filtrar passos de validação">${options({'':'Todos os passos',missing:'Sem passos',ready:'Com passos'},filter.steps)}</select></div><div id="items"></div></section>`;
-  bindIssues([v]);
+  $('issue-list').open=Boolean(issuesOpen);
+  $('issue-list').onclick=e=>{
+    const button=e.target.closest('button[data-action]');
+    if(!button) return;
+    const i=v.issues.find(issue=>issue.id===Number(button.closest('[data-issue]').dataset.issue));
+    if(button.dataset.action==='report')openIssue(v,i);
+    else changeIssueStatus(v,i);
+  };
   if(admin) $('delete-validation').onclick=()=>modal('Excluir validação',`<p>Excluir permanentemente <strong>${esc(v.title)}</strong>? Todas as revisões, os relatos de erros e os vínculos de equipe desta validação serão apagados.</p>`,'Excluir definitivamente',async()=>{
     await api('validations/'+v.id+'/delete',{});
     dialog.close();location.hash='';notify('Validação excluída.');
@@ -181,7 +266,6 @@ function detail(v){
   drawItems();
 }
 function drawItems(){
-  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const list=current.items.filter(i=>{
     const r=catalog.get(i.code);
     if(filter.steps && filter.steps!==(i.steps?'ready':'missing')) return false;

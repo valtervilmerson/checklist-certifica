@@ -113,8 +113,9 @@ export function createApp(db,secure=false){
       count(*) FILTER(WHERE c.status NOT IN ('pending','retest'))::int AS reviewed,
       count(*) FILTER(WHERE c.status='retest')::int AS retests,
       count(*) FILTER(WHERE c.status='fail')::int AS failed,
-      coalesce(jsonb_agg(jsonb_build_object('code',c.code,'note',c.note,'version',c.version) ORDER BY c.code)
-        FILTER(WHERE c.status='fail'),'[]'::jsonb) AS failures,
+      coalesce(jsonb_agg(jsonb_build_object('code',c.code,'note',c.note,'version',c.version,
+        'status',c.status,'resolved',c.correction_resolved) ORDER BY c.code)
+        FILTER(WHERE c.status IN ('fail','retest')),'[]'::jsonb) AS corrections,
       max(c.updated) AS last_review,
       (SELECT count(*)::int FROM members team WHERE team.validation_id=v.id) AS team_size
       FROM validations v JOIN users_sbis u ON u.id=v.owner JOIN checks c ON c.validation_id=v.id
@@ -124,7 +125,10 @@ export function createApp(db,secure=false){
     const groups=new Map(r.rows.map(v=>[v.id,[]]));
     const issues=await db.query(issueQuery+' WHERE i.validation_id=ANY($1::uuid[]) ORDER BY i.id DESC',[r.rows.map(v=>v.id)]);
     for(const issue of issues.rows) groups.get(issue.validation_id).push(issue);
-    res.json(r.rows.map(v=>({...v,issues:groups.get(v.id)})));
+    res.json(r.rows.map(v=>({...v,
+      failures:v.corrections.filter(i=>i.status==='fail').map(({code,note,version})=>({code,note,version})),
+      issues:groups.get(v.id)
+    })));
   });
   app.post('/api/validations',async(req,res)=>{
     const title=field(req.body?.title,120,'o nome da validação');
@@ -138,7 +142,8 @@ export function createApp(db,secure=false){
   });
   app.use('/api/validations/:id',async(req,res,next)=>{
     if(!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(req.params.id)) throw fail(404,'Validação indisponível.');
-    const adminView=req.user.role==='admin'&&(req.method==='GET'||(req.method==='POST'&&['/adjust','/rename','/share','/remove-member','/delete'].includes(req.path)));
+    const adminView=req.user.role==='admin'&&(req.method==='GET'||(req.method==='POST'&&
+      ['/adjust','/correction-status','/issue-status','/rename','/share','/remove-member','/delete'].includes(req.path)));
     const r=await db.query(`SELECT v.*,m.user_id IS NULL AS read_only FROM validations v
       LEFT JOIN members m ON m.validation_id=v.id AND m.user_id=$2
       WHERE v.id=$1 AND (m.user_id IS NOT NULL OR $3::boolean)`,[req.params.id,req.user.id,adminView]);
@@ -189,11 +194,27 @@ export function createApp(db,secure=false){
         await q('INSERT INTO members VALUES($1,$2) ON CONFLICT DO NOTHING',[id,u.rows[0].id]);
         return;
       }
+      if(action==='correction-status'||action==='issue-status'){
+        if(!admin) throw fail(403,'Acesso exclusivo do administrador.');
+        if(action==='issue-status'){
+          const {issueId,status}=req.body||{};
+          if(!Number.isSafeInteger(issueId)||!['pending','corrected'].includes(status)) throw fail(400,'Situação do relato inválida.');
+          const r=await q('UPDATE validation_issues SET status=$1 WHERE validation_id=$2 AND id=$3 RETURNING id',[status,id,issueId]);
+          if(!r.rows.length) throw fail(404,'Relato indisponível.');
+        }else{
+          const {code,version,resolved}=req.body||{};
+          if(typeof code!=='string'||!Number.isInteger(version)||typeof resolved!=='boolean') throw fail(400,'Requisito inválido.');
+          const r=await q(`UPDATE checks SET correction_resolved=$1,version=version+1
+            WHERE validation_id=$2 AND code=$3 AND version=$4 AND status IN ('fail','retest') RETURNING code`,[resolved,id,code,version]);
+          if(!r.rows.length) throw fail(409,'A revisão mudou. Atualize o relatório.');
+        }
+        return;
+      }
       if(!(admin&&action==='adjust')){
         const member=await q('SELECT 1 FROM members WHERE validation_id=$1 AND user_id=$2',[id,req.user.id]);
         if(!member.rows.length) throw fail(404,'Validação indisponível.');
       }
-      if(req.params.action==='forward'){
+      if(action==='forward'){
         const {issueId,ticket}=req.body||{};
         if(!Number.isSafeInteger(issueId)) throw fail(400,'Relato inválido.');
         const r=await q('UPDATE validation_issues SET ticket=$1 WHERE validation_id=$2 AND id=$3 AND ticket IS NULL RETURNING id',[field(ticket,240,'a referência do chamado'),id,issueId]);
@@ -201,26 +222,28 @@ export function createApp(db,secure=false){
         return;
       }
       if(v.ended) throw fail(409,'Esta validação foi encerrada.');
-      if(req.params.action==='adjust'){
+      if(action==='adjust'){
         if(req.user.role!=='admin') throw fail(403,'Apenas administradores podem sinalizar ajustes.');
         const {code,version}=req.body||{};
         if(typeof code!=='string'||!Number.isInteger(version)) throw fail(400,'Requisito inválido.');
-        const r=await q("UPDATE checks SET status='retest',editor=$1,updated=now(),version=version+1 WHERE validation_id=$2 AND code=$3 AND status='fail' AND version=$4 RETURNING code",[req.user.id,id,code,version]);
+        const r=await q("UPDATE checks SET status='retest',editor=$1,updated=now(),version=version+1 WHERE validation_id=$2 AND code=$3 AND status='fail' AND NOT correction_resolved AND version=$4 RETURNING code",[req.user.id,id,code,version]);
         if(!r.rows.length) throw fail(409,'A revisão mudou. Atualize o relatório.');
-      }else if(req.params.action==='issue'){
+      }else if(action==='issue'){
         const input=req.body||{};
         const optional=(key,max)=>input[key]==null||input[key]===''?'':field(input[key],max,key);
         const evidence=optional('evidence',2000);
         if(evidence&&!/^https?:\/\//i.test(evidence)) throw fail(400,'Informe um link HTTP ou HTTPS.');
         await q(`INSERT INTO validation_issues(validation_id,author_id,title,description,module,steps,expected,evidence)
           VALUES($1,$2,$3,$4,$5,$6,$7,$8)`,[id,req.user.id,field(input.title,160,'o título'),field(input.description,4000,'a descrição'),optional('module',160),optional('steps',4000),optional('expected',4000),evidence]);
-      }else if(req.params.action==='item'){
+      }else if(action==='item'){
         const {code,status,note,version}=req.body||{};
         if(!['pending','pass','fail','na'].includes(status)||typeof note!=='string'||note.length>4000||!Number.isInteger(version)) throw fail(400,'Resposta inválida.');
         if(status==='na'&&!note.trim()) throw fail(400,'Descreva o motivo da inaplicabilidade.');
-        const r=await q('UPDATE checks SET status=$1,note=$2,editor=$3,updated=now(),version=version+1 WHERE validation_id=$4 AND code=$5 AND version=$6 RETURNING code',[status,note.trim(),req.user.id,id,code,version]);
+        const r=await q(`UPDATE checks SET status=$1,note=$2,editor=$3,updated=now(),version=version+1,
+          correction_resolved=(correction_resolved AND status='fail' AND $1='fail')
+          WHERE validation_id=$4 AND code=$5 AND version=$6 RETURNING code`,[status,note.trim(),req.user.id,id,code,version]);
         if(!r.rows.length) throw fail(409,'O item foi atualizado. Feche e reabra o requisito para revisar a versão atual.');
-      }else if(req.params.action==='steps'){
+      }else if(action==='steps'){
         const {code,steps,version}=req.body||{};
         if(typeof steps!=='string'||steps.length>8000||!Number.isSafeInteger(version)||version<0)
           throw fail(400,'Confira os passos de validação.');
@@ -233,7 +256,7 @@ export function createApp(db,secure=false){
         if(!saved.rows.length) throw fail(409,'Outra pessoa atualizou estes passos. Feche e reabra para consultar a versão atual.');
       }else{
         if(owner!==req.user.id) throw fail(403,'Apenas quem criou a validação pode fazer isso.');
-        if(req.params.action==='finish'){
+        if(action==='finish'){
           const pending=await q("SELECT 1 FROM checks WHERE validation_id=$1 AND status IN ('pending','retest') LIMIT 1",[id]);
           if(pending.rows.length) throw fail(409,'Revise os itens pendentes antes de encerrar.');
           await q('UPDATE validations SET ended=now() WHERE id=$1',[id]);

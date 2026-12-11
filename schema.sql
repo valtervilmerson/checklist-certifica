@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS requirement_steps (
 );
 ALTER TABLE checks DROP CONSTRAINT IF EXISTS checks_status_check;
 ALTER TABLE checks ADD CONSTRAINT checks_status_check CHECK(status IN ('pending','pass','fail','na','retest'));
+ALTER TABLE checks ADD COLUMN IF NOT EXISTS correction_resolved boolean NOT NULL DEFAULT false;
 CREATE TABLE IF NOT EXISTS validation_issues (
  id serial PRIMARY KEY, validation_id uuid NOT NULL REFERENCES validations,
  author_id uuid NOT NULL REFERENCES users_sbis, created timestamptz NOT NULL DEFAULT now(),
@@ -33,3 +34,5 @@ CREATE TABLE IF NOT EXISTS validation_issues (
  expected text NOT NULL, evidence text NOT NULL, ticket text
 );
 CREATE INDEX IF NOT EXISTS validation_issues_validation_idx ON validation_issues(validation_id);
+ALTER TABLE validation_issues ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'pending'
+ CHECK(status IN ('pending','corrected'));
